@@ -680,13 +680,45 @@ html.snapj{scroll-snap-type:y proximity}
 .tier .flag{position:absolute;top:-20px;left:24px;background:#ff5a1f;color:#fff;font-size:1.45rem!important;padding:4px 16px 6px;transform:rotate(-3deg)!important;opacity:1!important}
 @media(max-width:900px){.tiers{grid-template-columns:1fr;gap:30px;max-width:460px}.tier.main{order:-1}.tiersec{padding:80px 0 90px}}
 .hw{margin:70px 0 40px;display:flex;flex-direction:column;border-left:2px dashed var(--ink);margin-left:8px}
-.hwrow{position:relative;padding:0 0 54px 44px}
-.hwrow:last-child{padding-bottom:0}
-.hwrow>i{position:absolute;left:-10px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--ink)}
-.hwrow:first-child>i{background:#ff5a1f}
-.hwrow h3{font:900 clamp(1.7rem,3.4vw,2.8rem)/1 var(--loud)!important;font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:10px}
-.hwrow p{font-size:1.15rem;max-width:44ch}
-.hwrow .hand{display:inline-block;margin-top:8px;transform:rotate(-2deg);transform-origin:left}
+.hx-plain{font-size:1.35rem;line-height:1.45;max-width:34ch!important;margin:10px 0 0}
+section.tight{padding:70px 0}
+#p-how section.tight:last-child{padding-bottom:150px}
+.hx-lab{font-size:2rem!important;transform:rotate(-2deg);transform-origin:left;margin:0 0 30px;max-width:none}
+.hx-says{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.hx-say{background:var(--card);border:1px solid var(--line);padding:26px 24px 28px;display:flex;flex-direction:column}
+.hx-say .q{font-size:1.75rem!important;line-height:1.08;min-height:3.3em;margin:0;max-width:none}
+.hx-say .arr{font:300 1.6rem var(--body);color:#ff5a1f;margin:6px 0 12px}
+.hx-say figure{margin:0;aspect-ratio:4/3;background:var(--line) center/cover}
+.hx-say h3{font:900 1.25rem/1.05 var(--loud)!important;font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;margin:20px 0 12px}
+.hx-say ul,.hx-pay ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hx-say li,.hx-pay li{font-size:1rem;padding-left:24px;position:relative}
+.hx-say li:before,.hx-pay li:before{content:"✓";position:absolute;left:0;color:#ff5a1f;font-weight:700}
+.hx-note{font-size:.85rem;color:var(--soft);margin:22px 0 0;max-width:none}
+.hx-flow{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+.hx-step{position:relative;padding:0 0 40px 40px;border-left:1.5px dashed var(--ink);margin-left:8px}
+.hx-step:last-child{border-left-color:transparent;padding-bottom:0}
+.hx-step:before{content:"";position:absolute;left:-10px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+.hx-step:first-of-type:before{background:#ff5a1f}
+.hx-step h3{font:900 clamp(1.6rem,3vw,2.5rem)/1 var(--loud)!important;font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 10px}
+.hx-step p{font-size:1.1rem;max-width:36ch;margin:0}
+.hx-phone{position:sticky;top:110px;max-width:360px;width:100%;justify-self:center;background:var(--ink);border-radius:38px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.ph-top{color:var(--paper);text-align:center;padding:12px 0 14px;display:grid;gap:2px}
+.ph-top b{font:800 .8rem var(--loud);letter-spacing:.12em;text-transform:uppercase}
+.ph-top span{font-size:.7rem;opacity:.6}
+.ph-body{background:var(--paper);border-radius:28px;padding:20px 14px 24px;display:flex;flex-direction:column;gap:10px}
+.ph-body p{max-width:82%!important;margin:0;padding:10px 14px;border-radius:18px;font-size:.92rem;line-height:1.35}
+.ph-body .me{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:5px}
+.ph-body p.us{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.ph-body .hx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-self:stretch}
+.ph-body .hx-cards span{aspect-ratio:3/4;border-radius:12px;background:var(--line) center/cover;position:relative;overflow:hidden}
+.ph-body .hx-cards i{position:absolute;inset:auto 0 0 0;padding:18px 7px 7px;font:600 .66rem/1.15 var(--body);font-style:normal;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.hx-pays{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center}
+.hx-pay{border:1.5px solid var(--ink);padding:34px 30px;height:100%}
+.hx-pay.dark{background:var(--ink);color:var(--paper)}
+.hx-pay h3{font:900 clamp(1.8rem,3.4vw,2.8rem)/1 var(--loud)!important;font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;margin:0}
+.hx-pay .hand{margin:8px 0 20px;max-width:none}
+.hx-plus{font:900 3rem var(--loud)}
+@media(max-width:820px){.hx-says,.hx-flow,.hx-pays{grid-template-columns:1fr}.hx-flow{gap:44px}.hx-phone{position:static}.hx-plus{text-align:center;line-height:.6}.hx-say .q{min-height:0}section.tight{padding:48px 0}}
 .three.six{row-gap:44px}
 .three.six h3{font:900 1.35rem var(--loud)!important;font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase}
 .legal{max-width:760px;padding-bottom:110px}
@@ -769,7 +801,7 @@ html.snapj{scroll-snap-type:y proximity}
   <section class="partners">
     <div class="wrap">
       <h2 class="huge">We are your<br>partners in this.</h2>
-      <p class="hand lede">spontaneous. built around you. a push further than you'd go alone.</p>
+      <p class="hand lede">tell us the thing you've always wanted to do. we plan it, book it and get you there.</p>
       <div class="route">
         <svg class="line" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none"><path d="M30 80C170 10 250 250 400 180S610 30 700 110s190 170 270 80" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
         <div class="stop s1"><i></i><h3>Tell us about you</h3><span class="hand">two minutes. by text. no calls, ever.</span></div>
@@ -971,33 +1003,57 @@ html.snapj{scroll-snap-type:y proximity}
 <!-- ============ HOW ============ -->
 <main class="page" id="p-how">
   <section class="inner">
-    <div class="wrap col" style="gap:26px">
-      <h1 class="shout">How we work.</h1>
-      <p class="hand" style="font-size:2.1rem;transform:rotate(-1.5deg);transform-origin:left;margin:0;max-width:none">planning partners in living life to the fullest.</p>
+    <div class="wrap col" style="gap:22px">
+      <h1 class="shout">You say it.<br>We make it happen.</h1>
+      <p class="hand" style="font-size:2.1rem;transform:rotate(-1.5deg);transform-origin:left;margin:0;max-width:none">like a personal trainer, for your bucket list.</p>
+      <p class="hx-plain">Tell us the thing you've always wanted to do. We plan it, book it and get you there. Then we start on the next one.</p>
     </div>
+  </section>
+
+  <section class="tight">
     <div class="wrap">
-      <div class="hw">
-        <div class="hwrow"><i></i><div><h3>Tell us about you</h3><p>Two minutes here. Then a few texts back and forth. What excites you, what scares you, the dates you can't move.</p><span class="hand">by text. no calls, ever.</span></div></div>
-        <div class="hwrow"><i></i><div><h3>We build three ideas</h3><p>Made for you, not pulled from a brochure. One of them should scare you a bit.</p><span class="hand">in two days</span></div></div>
-        <div class="hwrow"><i></i><div><h3>You pick one</h3><p>Say yes. Change anything. Or ask for three more.</p><span class="hand">nothing is fixed until you say so</span></div></div>
-        <div class="hwrow"><i></i><div><h3>We sort all of it</h3><p>The route, the beds, the guides, the permits, the kit. One price, agreed with you before you pay for anything.</p><span class="hand">you just turn up</span></div></div>
-        <div class="hwrow"><i></i><div><h3>You go</h3><p>We stay on text the whole way. Plans moved, boots wrong, nerves at 5am: tell us.</p><span class="hand">we're awake when you are</span></div></div>
-        <div class="hwrow"><i></i><div><h3>Then the next one</h3><p>You come home. We ask how it felt. We start on what comes next.</p><span class="hand">a life, not a holiday</span></div></div>
+      <p class="hand hx-lab">the kind of thing</p>
+      <div class="hx-says">
+        <div class="hx-say"><p class="q hand">"I've always wanted to see the northern lights."</p><span class="arr" aria-hidden="true">↓</span><figure style="background-image:url(img/s/lapland.jpg)"></figure><h3>Four nights in Lapland</h3><ul><li>A guide who chases clear skies</li><li>Flights and cabin booked</li><li>What to pack for minus twenty</li></ul></div>
+        <div class="hx-say"><p class="q hand">"I want to do something that scares me."</p><span class="arr" aria-hidden="true">↓</span><figure style="background-image:url(img/s/skydive.jpg)"></figure><h3>Your first skydive</h3><ul><li>An instructor we trust</li><li>A weekend held in your diary</li><li>A text the night before</li></ul></div>
+        <div class="hx-say"><p class="q hand">"I turn forty in June. Make it count."</p><span class="arr" aria-hidden="true">↓</span><figure style="background-image:url(img/s/kili.jpg)"></figure><h3>Kilimanjaro, seven days</h3><ul><li>Guide and permits sorted</li><li>A training plan from now</li><li>Kit list, and help finding it</li></ul></div>
+      </div>
+      <p class="hx-note">Examples of what we plan. Yours is built around you.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap hx-flow">
+      <div class="hx-steps">
+        <p class="hand hx-lab">how it goes</p>
+        <div class="hx-step"><h3>You tell us</h3><p>Two minutes here, then a few texts. What excites you, what scares you, the dates you can't move.</p></div>
+        <div class="hx-step"><h3>We send three ideas</h3><p>Made for you, in two days. Pick one, change it, or ask for three more.</p></div>
+        <div class="hx-step"><h3>We plan and book it</h3><p>Route, beds, guide, permits, kit. You see the price before anything is booked.</p></div>
+        <div class="hx-step"><h3>You go</h3><p>We're on text the whole way. When you're home, we start on the next one.</p></div>
+      </div>
+      <div class="hx-phone" aria-label="An example text conversation with Jeevan">
+        <div class="ph-top"><b>Jeevan</b><span>your team</span></div>
+        <div class="ph-body">
+          <p class="me">want a proper adventure. free in feb. never done anything like this</p>
+          <p class="us">On it. Three ideas by Thursday.</p>
+          <div class="us hx-cards"><span style="background-image:url(img/s/lapland.jpg)"><i>Lights by husky sled</i></span><span style="background-image:url(img/s/banff.jpg)"><i>Kayak a glacier lake</i></span><span style="background-image:url(img/s/uyuni.jpg)"><i>Salt flats by 4x4</i></span></div>
+          <p class="me">the first one. do it</p>
+          <p class="us">Booked. 12 to 16 Feb. Guide, cabin, flights.<br>✓ kit list sent<br>✓ thermals found in your size</p>
+          <p class="us">Landing tomorrow. We're up when you are.</p>
+        </div>
       </div>
     </div>
   </section>
-  <section>
-    <div class="wrap col" style="gap:44px">
-      <h2 class="huge">All we do.</h2>
-      <div class="three six">
-        <div><h3>The ideas</h3><p class="soft">Built around what excites you. Then pushed a bit further.</p></div>
-        <div><h3>The planning</h3><p class="soft">Days, routes, timings. Thought through so you don't have to.</p></div>
-        <div><h3>The booking</h3><p class="soft">We arrange it with the people on the ground and tell you the price first.</p></div>
-        <div><h3>The guides</h3><p class="soft">Someone who has done it before, beside you.</p></div>
-        <div><h3>The kit</h3><p class="soft">A list, and help finding what you don't own.</p></div>
-        <div><h3>The nerves</h3><p class="soft">A text the night before. Another when you land.</p></div>
+
+  <section class="tight">
+    <div class="wrap">
+      <p class="hand hx-lab">what you pay</p>
+      <div class="hx-pays">
+        <div class="hx-pay dark"><h3>£95 a month</h3><p class="hand">pays for us</p><ul><li>The ideas</li><li>The planning</li><li>The booking</li><li>Your team on text</li></ul></div>
+        <div class="hx-plus" aria-hidden="true">+</div>
+        <div class="hx-pay"><h3>The experience</h3><p class="hand">at what it costs</p><ul><li>You see the price first</li><li>Nothing booked until you say yes</li><li>Every pound of membership comes off it</li></ul></div>
       </div>
-      <div><a class="btn" href="#start">Begin</a></div>
+      <div style="margin-top:54px;display:flex;gap:26px;align-items:center;flex-wrap:wrap"><a class="btn" href="#start">Begin</a><a class="more" href="#membership">See membership</a></div>
     </div>
   </section>
 </main>
