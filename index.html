@@ -678,7 +678,7 @@ html.snapj{scroll-snap-type:y proximity}
 .tier.main .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .tier.main .btn:hover{background:transparent;color:var(--ink)}
 .tier .flag{position:absolute;top:-20px;left:24px;background:#ff5a1f;color:#fff;font-size:1.45rem!important;padding:4px 16px 6px;transform:rotate(-3deg)!important;opacity:1!important}
-@media(max-width:900px){.tiers{grid-template-columns:1fr;gap:30px;max-width:460px}.tier.main{order:-1}.tiersec{padding:80px 0 90px}}
+@media(max-width:900px){.tiers{grid-template-columns:1fr;gap:30px;max-width:460px}.tiersec{padding:80px 0 90px}}
 .hw{margin:70px 0 40px;display:flex;flex-direction:column;border-left:2px dashed var(--ink);margin-left:8px}
 .hx-plain{font-size:1.35rem;line-height:1.45;max-width:34ch!important;margin:10px 0 0}
 section.tight{padding:70px 0}
@@ -694,6 +694,30 @@ section.tight{padding:70px 0}
 .hx-say li,.hx-pay li{font-size:1rem;padding-left:24px;position:relative}
 .hx-say li:before,.hx-pay li:before{content:"✓";position:absolute;left:0;color:#ff5a1f;font-weight:700}
 .hx-note{font-size:.85rem;color:var(--soft);margin:22px 0 0;max-width:none}
+.oneday{background:var(--ink) url(img/stars.jpg) center/cover;color:var(--paper);padding:0;position:relative}
+.oneday:before{content:"";position:absolute;inset:0;background:rgba(10,16,14,.62)}
+.od-in{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px}
+.od{margin:0;max-width:none!important;font:900 clamp(4rem,15vw,13rem)/.9 var(--loud);font-stretch:125%;letter-spacing:-.05em;text-transform:uppercase}
+.od span{position:relative;opacity:.55}
+.od span:after{content:"";position:absolute;left:-3%;right:-3%;top:52%;height:.09em;background:#ff5a1f;transform:rotate(-3deg);border-radius:9px}
+.od-d{font-size:clamp(3rem,9vw,6.5rem)!important;color:#ff5a1f;transform:rotate(-4deg);margin:-.1em 0 .35em;max-width:none!important}
+.od-s{font-size:1.25rem;max-width:26ch!important;margin:0 auto 34px!important;text-align:center}
+.oneday .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.whole{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;margin:64px 0 60px;text-align:left}
+.wh-list .hand{font-size:2rem;transform:rotate(-2deg);transform-origin:left;margin:0 0 18px}
+.wh-list ul{list-style:none;margin:0;padding:0}
+.wh-list li{font:900 clamp(1.7rem,3.4vw,2.9rem)/1.12 var(--loud);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase;display:flex;align-items:baseline;gap:14px}
+.wh-list li:before{content:"✓";color:#ff5a1f;font-size:.7em}
+.wh-n{font-size:1.1rem;max-width:30ch;margin-top:26px}
+.wh-day{background:var(--card);border:1px solid var(--line);padding:18px 18px 24px;transform:rotate(1.2deg);box-shadow:0 30px 60px -34px rgba(0,0,0,.4)}
+.wh-day figure{margin:0;aspect-ratio:16/8;background:var(--line) center/cover;position:relative}
+.wh-day figure .hand{position:absolute;left:12px;top:10px;background:#ff5a1f;color:#fff;padding:2px 12px 5px;transform:rotate(-3deg);font-size:1.4rem}
+.wh-day h3{font:900 1.4rem var(--loud)!important;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;margin:18px 6px 10px}
+.wh-day ol{list-style:none;margin:0;padding:0 6px}
+.wh-day li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:1rem}
+.wh-day li b{font-weight:700;font-variant-numeric:tabular-nums}
+.wh-f{margin:14px 6px 0;font-size:1.5rem!important;transform:rotate(-1.5deg);transform-origin:left;color:#c2410c;max-width:none}
+@media(max-width:820px){.whole{grid-template-columns:1fr;gap:40px;margin:44px 0}.wh-day{transform:none}.od-in{min-height:78vh}}
 .hx-watch{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:22px;align-items:center}
 .hx-w{display:flex;flex-direction:column;height:100%}
 .hx-w .hx-lab{margin-bottom:16px;font-size:1.8rem!important}
@@ -811,29 +835,39 @@ section.tight{padding:70px 0}
   </section>
   </div>
 
-  <section class="sum" id="summers">
-    <p class="hand q">how old are you?</p>
-    <input type="range" id="sumAge" min="18" max="80" value="30" aria-label="Your age">
-    <p class="age"><span id="sumAgeV">30</span></p>
-    <div class="n" id="sumN" aria-live="polite">51</div>
-    <p class="u" id="sumU">summers left</p>
-    <p class="hand t">how many are planned?</p>
-    <a class="btn" href="#start">Plan the next one</a>
-    <small>about, on an average life of 81 years</small>
+  <section class="oneday">
+    <div class="od-in">
+      <p class="od"><span>One day</span></p>
+      <p class="hand od-d">12 February.</p>
+      <p class="od-s">You've been saying it for years. We put a date on it.</p>
+      <a class="btn" href="#start">Put a date on it</a>
+    </div>
   </section>
 
   <section class="partners">
     <div class="wrap">
       <h2 class="huge">We are your<br>partners in this.</h2>
-      <p class="hand lede">tell us about you. we watch your free dates and the prices, and plan the trips you'd never get round to.</p>
-      <div class="route">
-        <svg class="line" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none"><path d="M30 80C170 10 250 250 400 180S610 30 700 110s190 170 270 80" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-        <div class="stop s1"><i></i><h3>Tell us about you</h3><span class="hand">two minutes. by text. no calls, ever.</span></div>
-        <div class="stop s2"><i></i><h3>Get three ideas</h3><span class="hand">made for you, in two days</span></div>
-        <div class="stop s3"><i></i><h3>Pick one</h3><span class="hand">the one that scares you a bit</span></div>
-        <div class="stop s4"><i></i><h3>Go.</h3><span class="hand">we sort all of it. you just turn up ✕</span></div>
+      <p class="hand lede">not three ideas and good luck. the whole thing, planned around who you are.</p>
+      <div class="whole">
+        <div class="wh-list">
+          <p class="hand">we sort</p>
+          <ul><li>Flights</li><li>Hotels</li><li>Restaurants</li><li>Activities</li><li>Guides</li><li>Kit</li><li>Getting around</li><li>Changes while you're away</li></ul>
+          <p class="wh-n">All of it chosen for you: what you love, what scares you, how you like to travel.</p>
+        </div>
+        <div class="wh-day">
+          <figure style="background-image:url(img/s/lapland.jpg)"><span class="hand">a day we planned</span></figure>
+          <h3>Lapland, day two</h3>
+          <ol>
+            <li><b>07:30</b><span>Breakfast at the cabin</span></li>
+            <li><b>10:00</b><span>Husky sled. Your guide meets you at the door</span></li>
+            <li><b>13:00</b><span>Lunch by the fire, booked</span></li>
+            <li><b>16:00</b><span>Sauna, then the frozen lake</span></li>
+            <li><b>19:30</b><span>Table for two, where the locals eat</span></li>
+            <li><b>22:00</b><span>Out for the lights</span></li>
+          </ol>
+          <p class="hand wh-f">cloud rolled in? we've already moved it to tomorrow.</p>
+        </div>
       </div>
-      <p class="alldo"><span class="hand">we do</span><b>the ideas</b><b>the planning</b><b>the booking</b><b>the guides</b><b>the kit</b><b>the nerves</b></p>
       <div class="pcta"><a class="btn" href="#start">Begin</a><a class="more" href="#how">See how we work</a></div>
     </div>
   </section>
@@ -843,29 +877,29 @@ section.tight{padding:70px 0}
       <p class="hand top">pick your pace</p>
       <div class="tiers">
         <div class="tier">
-          <h3>All in</h3>
-          <p class="amt"><b>£950</b><span>a month</span></p>
-          <p class="hand">a life, fully planned</p>
-          <ul><li>One planner who is yours alone</li><li>A year of firsts, mapped out with you</li><li>Ideas whenever you ask, not just three</li><li>Go-this-weekend plans</li><li>Every pound comes off your trips</li></ul>
-          <a class="btn line" href="#start" data-plan="All in">Ask about All in</a>
-          <small>by conversation. a handful of places.</small>
+          <h3>A taste</h3>
+          <p class="amt"><b>£0</b><span>free</span></p>
+          <p class="hand">see how we think</p>
+          <ul><li>Tell us about you</li><li>Ideas made for you, by text</li><li>No card. No catch.</li></ul>
+          <a class="btn line" href="#start" data-plan="A taste">Get ideas free</a>
+          <small>want it planned, booked and looked after? that's Member.</small>
         </div>
         <div class="tier main">
           <span class="flag hand">start here</span>
           <h3>Member</h3>
           <p class="amt"><b>£95</b><span>a month</span></p>
           <p class="hand">your partners in this</p>
-          <ul><li>Three ideas made for you, in two days</li><li>Your own team, on text</li><li>All of it planned and booked for you</li><li>Every pound comes off your trips</li><li>Don't love your first three ideas? First month back</li></ul>
+          <ul><li>Every trip planned around who you are</li><li>Flights, hotels, restaurants, activities: booked for you</li><li>Your own team on text, before and while you're away</li><li>Every pound comes off your trips</li><li>Don't love your first three ideas? First month back</li></ul>
           <a class="btn" href="#start" data-plan="Member">Become a member</a>
           <small>first 100 keep £95 a month for life. cancel any time.</small>
         </div>
         <div class="tier">
-          <h3>A taste</h3>
-          <p class="amt"><b>£0</b><span>free</span></p>
-          <p class="hand">see how we think</p>
-          <ul><li>Tell us about you</li><li>One idea made for you, by text</li><li>No card. No catch.</li></ul>
-          <a class="btn line" href="#start" data-plan="A taste">Get one idea free</a>
-          <small>planning and booking are for members.</small>
+          <h3>All in</h3>
+          <p class="amt"><b>£950</b><span>a month</span></p>
+          <p class="hand">a life, fully planned</p>
+          <ul><li>One planner who is yours alone</li><li>A year of firsts, mapped out with you</li><li>Ideas whenever you ask</li><li>Go-this-weekend plans</li><li>Every pound comes off your trips</li></ul>
+          <a class="btn line" href="#start" data-plan="All in">Ask about All in</a>
+          <small>by conversation. a handful of places.</small>
         </div>
       </div>
     </div>
@@ -951,29 +985,29 @@ section.tight{padding:70px 0}
       <p class="hand top">membership</p>
       <div class="tiers">
         <div class="tier">
-          <h3>All in</h3>
-          <p class="amt"><b>£950</b><span>a month</span></p>
-          <p class="hand">a life, fully planned</p>
-          <ul><li>One planner who is yours alone</li><li>A year of firsts, mapped out with you</li><li>Ideas whenever you ask, not just three</li><li>Go-this-weekend plans</li><li>Every pound comes off your trips</li></ul>
-          <a class="btn line" href="#start" data-plan="All in">Ask about All in</a>
-          <small>by conversation. a handful of places.</small>
+          <h3>A taste</h3>
+          <p class="amt"><b>£0</b><span>free</span></p>
+          <p class="hand">see how we think</p>
+          <ul><li>Tell us about you</li><li>Ideas made for you, by text</li><li>No card. No catch.</li></ul>
+          <a class="btn line" href="#start" data-plan="A taste">Get ideas free</a>
+          <small>want it planned, booked and looked after? that's Member.</small>
         </div>
         <div class="tier main">
           <span class="flag hand">start here</span>
           <h3>Member</h3>
           <p class="amt"><b>£95</b><span>a month</span></p>
           <p class="hand">your partners in this</p>
-          <ul><li>Three ideas made for you, in two days</li><li>Your own team, on text</li><li>All of it planned and booked for you</li><li>Every pound comes off your trips</li><li>Don't love your first three ideas? First month back</li></ul>
+          <ul><li>Every trip planned around who you are</li><li>Flights, hotels, restaurants, activities: booked for you</li><li>Your own team on text, before and while you're away</li><li>Every pound comes off your trips</li><li>Don't love your first three ideas? First month back</li></ul>
           <a class="btn" href="#start" data-plan="Member">Become a member</a>
           <small>first 100 keep £95 a month for life. cancel any time.</small>
         </div>
         <div class="tier">
-          <h3>A taste</h3>
-          <p class="amt"><b>£0</b><span>free</span></p>
-          <p class="hand">see how we think</p>
-          <ul><li>Tell us about you</li><li>One idea made for you, by text</li><li>No card. No catch.</li></ul>
-          <a class="btn line" href="#start" data-plan="A taste">Get one idea free</a>
-          <small>planning and booking are for members.</small>
+          <h3>All in</h3>
+          <p class="amt"><b>£950</b><span>a month</span></p>
+          <p class="hand">a life, fully planned</p>
+          <ul><li>One planner who is yours alone</li><li>A year of firsts, mapped out with you</li><li>Ideas whenever you ask</li><li>Go-this-weekend plans</li><li>Every pound comes off your trips</li></ul>
+          <a class="btn line" href="#start" data-plan="All in">Ask about All in</a>
+          <small>by conversation. a handful of places.</small>
         </div>
       </div>
     </div>
@@ -1074,7 +1108,7 @@ section.tight{padding:70px 0}
         <div class="hx-step"><h3>You tell us about you</h3><p>Two minutes here, then a few texts. What excites you, what scares you, when you're free.</p></div>
         <div class="hx-step"><h3>We keep watch</h3><p>Your free dates. The prices. The season. All year, so you don't have to.</p></div>
         <div class="hx-step"><h3>We text you a plan</h3><p>When it lines up, you get ideas made for you, with the price. Say yes, change it, or pass.</p></div>
-        <div class="hx-step"><h3>We book it. You go.</h3><p>Route, beds, guide, kit. We're on text the whole way. Then we start on the next one.</p></div>
+        <div class="hx-step"><h3>We book it. You go.</h3><p>Flights, hotels, restaurants, activities, guides, kit. All of it. While you're away we're on text, fixing things before you notice.</p></div>
       </div>
       <div class="hx-phone" aria-label="An example text conversation with Jeevan">
         <div class="ph-top"><b>Jeevan</b><span>your team</span></div>
@@ -1094,7 +1128,7 @@ section.tight{padding:70px 0}
     <div class="wrap">
       <p class="hand hx-lab">what you pay</p>
       <div class="hx-pays">
-        <div class="hx-pay dark"><h3>£95 a month</h3><p class="hand">pays for us</p><ul><li>The ideas</li><li>The planning</li><li>The booking</li><li>Your team on text</li></ul></div>
+        <div class="hx-pay dark"><h3>£95 a month</h3><p class="hand">pays for us</p><ul><li>The ideas</li><li>The whole plan, built around you</li><li>Booking all of it</li><li>Your team on text, before and during</li></ul></div>
         <div class="hx-plus" aria-hidden="true">+</div>
         <div class="hx-pay"><h3>The experience</h3><p class="hand">at what it costs</p><ul><li>You see the price first</li><li>Nothing booked until you say yes</li><li>Every pound of membership comes off it</li></ul></div>
       </div>
@@ -1713,6 +1747,5 @@ route();
   lastW=S.clientWidth;build();kick();window.__life={get s(){return{cur,L,SW,W,px}}};
 })();
 </script>
-<script>(function(){var r=document.getElementById('sumAge');if(!r)return;var n=document.getElementById('sumN'),a=document.getElementById('sumAgeV'),u=document.getElementById('sumU');function f(){var v=+r.value,k=Math.max(1,81-v);a.textContent=v;n.textContent=k;u.textContent=k==1?'summer left':'summers left'}r.addEventListener('input',f);f()})();</script>
 </body>
 </html>
