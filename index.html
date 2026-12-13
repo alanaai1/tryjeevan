@@ -1097,7 +1097,7 @@ window.addEventListener('scroll',navState,{passive:true});
 /* about you */
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.opts.split('|');b.textContent=o[(o.indexOf(b.textContent)+1)%o.length];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}));
 const PAY={"Member": "", "All in": ""};
-const SHEET={"url": "", "fields": {}};
+const SHEET={"url": "https://docs.google.com/forms/d/e/1FAIpQLSfYg2KRhZKLrRndNoDxlwcCVD7AHPvt6hu9T3rZGKIL33V1Gg/formResponse", "fields": {"name": "entry.1282483086", "contact": "entry.66497721", "plan": "entry.2066754497", "feel": "entry.509969792", "time": "entry.1983410711", "who": "entry.1228722664", "wish": "entry.681106568"}};
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('f-plan').textContent=a.dataset.plan;}));
 function sendBrief(d){
   if(!SHEET.url)return Promise.resolve();
