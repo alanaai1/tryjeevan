@@ -103,9 +103,13 @@
     const [,season,time,tempo]=answers;
     const ideal=(seasons[season].length?seasons[season]:t.months).find(m=>t.months.includes(m));
     const month=months[(t.months.find(m=>seasons[season].includes(m))||ideal)-1];
-    const route = t.route ? 'See the '+t.route+'-day itinerary' : (t.sample?'Explore the longer route':'Explore this experience');
+    const related = {phuket:'Explore more beach trips',karst:'See our coastal Vietnam trip'};
+    const route = related[t.id] || (t.route ? 'See the '+t.route+'-day itinerary' : (t.sample?'Explore the longer route':'Explore this experience'));
     const text = t.location+' · '+t.title+' · '+t.days+' days in '+month+' · '+['','slow pace','free afternoons','active days'][+tempo];
-    const guide=t.guide?'<a href="/guides/'+t.guide+'/'+(us?'':'?market=uk')+'">'+t.guideTitle+'</a>':'';
+    const plan = t.id==='phuket'||t.id==='beach'||t.id==='greece'||t.id==='cape-town'||t.id==='portugal';
+    const story=plan?'five-places-to-slow-down-together':'five-travel-upgrades-worth-paying-for';
+    const storyTitle=plan?'Five places to slow down together':'Five travel upgrades worth paying for';
+    const guide='<a href="'+(t.guide?'/guides/'+t.guide:'/inspiration/'+story)+'/'+(us?'':'?market=uk')+'">'+(t.guideTitle||storyTitle)+'</a>';
     const others=rank(answers).filter(x=>x.id!==t.id);
     const seen = new Set([t.location]);
     const unique = others.filter(x=>{if(seen.has(x.location))return false;seen.add(x.location);return true;});
@@ -115,10 +119,11 @@
     setImg(t);
     panel.innerHTML='<div class="pick-line"><span class="j-label">Our pick &nbsp; / &nbsp; '+t.location+'</span>'+button('pick-reset','Start again')+'</div>'+
       title(t.title)+'<p class="pick-tag">'+t.days+' days in '+month+' &nbsp; · &nbsp; '+aim+'</p><p>'+t.desc+'</p>'+
-      '<p class="pick-tip"><b>Our advice</b> '+tip+'</p><div class="pick-cta"><a class="button" href="'+home+'?idea='+encodeURIComponent(text)+'#start">Get my free trip idea</a>'+
+      '<p class="pick-tip"><b>Our advice</b> '+tip+'</p>'+
+      '<details class="pick-plan" style="margin:0 0 1.5rem;border-block:1px solid #c4cfca;padding:0"><summary style="font-weight:600;font-size:1rem;padding:13px 0;cursor:pointer">How we’d spend '+t.days+' days</summary><p style="font-size:1rem;margin:0 0 16px">'+t.split+'</p></details><div class="pick-cta"><a class="button" href="'+home+'?idea='+encodeURIComponent(text)+'#start">Get my free trip idea</a>'+
       '<a href="'+home+t.path+'">'+route+'</a></div><div class="pick-controls">'+button('pick-edit','Edit answers')+button('pick-share','Copy this pick')+'</div>'+
       '<span id="pick-status" role="status"></span>';
-    get('pick-extras').innerHTML=(guide?'<div class="pick-guide"><span class="j-label">Before you book</span>'+guide+'</div>':'')+
+    get('pick-extras').innerHTML=(guide?'<div class="pick-guide"><span class="j-label">'+(t.guide?'Before you book':'More inspiration')+'</span>'+guide+'</div>':'')+
       (next.length?'<div class="pick-others"><h2>Also worth a look</h2>'+next.map(x=>'<button type="button" data-swap="'+x.id+'"><img src="'+x.pic+'" alt="" loading="lazy"><span><b>'+x.location+' · '+x.days+' days</b>'+x.title+' →</span></button>').join('')+'</div>':'');
     get('pick-extras').querySelectorAll('[data-swap]').forEach(el=>el.onclick=()=>{chosen=byId(el.dataset.swap);save();});
     get('pick-edit').onclick=()=>{
