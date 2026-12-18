@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/trips.css">
+<link rel="stylesheet" href="/assets/trips.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryjeevan.com/#org","name":"Jeevan","url":"https://tryjeevan.com/","email":"hello@tryjeevan.com","areaServed":["GB","US"],"description":"Jeevan offers personal travel planning in the United Kingdom and United States. Start with a free trip idea or join for ongoing planning and booking."},{"@type":"WebSite","@id":"https://tryjeevan.com/#site","url":"https://tryjeevan.com/","name":"Jeevan","publisher":{"@id":"https://tryjeevan.com/#org"}},{"@type":"WebPage","@id":"https://tryjeevan.com/finland/#page","isPartOf":{"@id":"https://tryjeevan.com/#site"},"url":"https://tryjeevan.com/finland/","name":"Tailor-Made Finnish Lapland Holidays | 8-Day Itinerary | Jeevan UK","description":"Plan a 8-day Finland holiday from the UK. Helsinki · Pyhä · Rovaniemi. Choose a pace and compare what’s included.","inLanguage":"en-GB"},{"@type":"Service","name":"Tailor-Made Finnish Lapland Holidays","provider":{"@id":"https://tryjeevan.com/#org"},"areaServed":"GB","url":"https://tryjeevan.com/finland/","description":"Plan a 8-day Finland holiday from the UK. Helsinki · Pyhä · Rovaniemi. Choose a pace and compare what’s included."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jeevan","item":"https://tryjeevan.com/"},{"@type":"ListItem","position":2,"name":"Finland","item":"https://tryjeevan.com/finland/"}]},{"@type":"TouristTrip","name":"Tailor-Made Finnish Lapland Holidays | 8-Day Itinerary","description":"Start with steam rising off your shoulders on a Helsinki sauna terrace. Then head north for five nights in Lapland, with time to learn the rhythm of snowshoes, warm up over lunch and wait for a break in the clouds.","url":"https://tryjeevan.com/finland/","itinerary":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Place","name":"Helsinki"}},{"@type":"ListItem","position":2,"item":{"@type":"Place","name":"Pyhä"}},{"@type":"ListItem","position":3,"item":{"@type":"Place","name":"Rovaniemi"}}]}}]}</script>
-<script defer src="/assets/trips.js"></script>
+<script defer src="/assets/trips.js?v=2"></script>
 </head>
 <body data-view="finland">
 <a class="skip" href="#content">Skip to content</a>
@@ -67,6 +67,12 @@
 <label>Travellers<select name="party"><option>2 people</option><option>Solo</option><option>3 people</option><option>4 people</option><option>5+ people</option></select></label>
 <label>Total budget (GBP)<input name="budget" maxlength="48" placeholder="Optional, for everyone"></label></div>
 <label>One thing you’d love to keep<textarea name="wish" rows="3" maxlength="500" placeholder="A birthday dinner by the sea. And at least one day with no plans."></textarea></label>
+<details class="brief-options"><summary>Departure, booking deadline and referral (optional)</summary>
+<div class="duo"><label>Where are you flying from?<input name="airport" maxlength="65" placeholder="City or airport"></label>
+<label>When do you need to decide?<input name="deadline" maxlength="65" placeholder="A date, or flexible"></label></div>
+<label>How did you hear about Jeevan?<select name="heard"><option value="">Choose if you like</option><option>Search engine</option><option>Friend or family</option><option>Wedding planner</option><option>Newsletter</option><option>Travel or photography group</option><option>Social media</option><option>Other</option></select></label>
+<label>Any other quotes or recommendations?<input name="reference" maxlength="115" placeholder="Optional company or publication name"></label>
+</details>
 <div class="duo"><label>First name<input name="first" required autocomplete="given-name" maxlength="70"></label>
 <label>Email or mobile<input name="reply" required maxlength="125" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>
 <label class="trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>

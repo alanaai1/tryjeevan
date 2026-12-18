@@ -8,7 +8,7 @@ document.querySelectorAll('[data-img]').forEach(i=>i.src=U(IMG[i.dataset.img],20
 const gbp=n=>'$'+n.toLocaleString('en-US');
 const esc=v=>v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const st={brief:{name:'',plan:'Member'}};
+const st={brief:null};
 const $=id=>document.getElementById(id);
 
 /* router */
@@ -18,38 +18,112 @@ const OVER=['membership','manifesto'];
 let cur='home';
 function navState(){$('nav').classList.toggle('solid',!OVER.includes(cur)||window.scrollY>60);}
 function route(){
-  let h=location.hash.replace('#','');if(h!==OWN&&MOVED[h]){location.replace(MOVED[h]);return;}if(!PAGES.includes(h))h=OWN;cur=h;
-  PAGES.forEach(p=>$('p-'+p).classList.toggle('on',p===h));
+  let h=location.hash.replace('#','');if(h!==OWN&&MOVED[h]){location.replace(MOVED[h]);return;}if(h==='start' && !sheetForm){location.replace(MOVED.home+'#start');return;}
+  if(h==='received' && (!sheetForm || !st.brief))h=OWN;
+  if(!PAGES.includes(h))h=OWN;
+  if(h!=='received')st.brief=null;
+  cur=h;
+  PAGES.forEach(p=>$('p-'+p)?.classList.toggle('on',p===h));
   $('mbar').classList.toggle('off',['start','received','privacy','terms','faq'].includes(h));
-  if(h==='received'){$('gotName').textContent=st.brief.name?st.brief.name+'.':'Thank you.';const u=PAY[st.brief.plan];$('payBox').hidden=!u;if(u)$('payBtn').href=u;}
+  if(sheetForm)prepareReceipt(h==='received'?st.brief:null);
   window.scrollTo(0,0);navState();
 }
 window.addEventListener('hashchange',route);
-document.querySelectorAll('form.go').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();$('f-name').value=f.querySelector('input').value;location.hash='start';}));
+document.querySelectorAll('form.go').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();choosePlan(freePlan);$('f-name').value=f.querySelector('input').value;location.hash='start';}));
 window.addEventListener('scroll',navState,{passive:true});
 
 /* about you */
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.opts.split('|');b.textContent=o[(o.indexOf(b.textContent)+1)%o.length];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}));
 const PAY={"Member": "https://buy.stripe.com/8x28wRalG2Kj0mqfQT7bW01", "All in": ""};
 const SHEET={"url": "https://docs.google.com/forms/d/e/1FAIpQLSfYg2KRhZKLrRndNoDxlwcCVD7AHPvt6hu9T3rZGKIL33V1Gg/formResponse", "fields": {"name": "entry.1282483086", "contact": "entry.66497721", "plan": "entry.2066754497", "feel": "entry.509969792", "time": "entry.1983410711", "who": "entry.1228722664", "wish": "entry.681106568"}};
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('f-plan').textContent=a.dataset.plan;}));
-function sendBrief(d){
-  if(!SHEET.url)return Promise.resolve();
-  const b=new URLSearchParams();Object.keys(SHEET.fields).forEach(k=>b.append(SHEET.fields[k],(d[k]||'')+(k==='plan'?' (US)':'')));
-  return fetch(SHEET.url,{method:'POST',mode:'no-cors',body:b});
+// Keep the choice explicit. A cold link must never create a checkout.
+const freePlan = 'A taste';
+const sheetForm = $('applyForm');
+const prices = document.documentElement.lang==='en-US' ? ['$149','$1,490'] : ['£95','£950'];
+const planNotes = {
+  'A taste':'One idea by email or text. Free, with no card required.',
+  'Member':prices[0]+' a month. Three ideas within two days of joining and sharing your preferences. Travel costs extra.',
+  'All in':prices[1]+' a month. Ask about a dedicated planner. Starts only by written agreement.'
+};
+function choosePlan(plan) {
+  if (!sheetForm) return;
+  st.brief = null;
+  const choice = Object.hasOwn(planNotes,plan) ? plan : freePlan;
+  $('f-plan').textContent = choice;
+  $('planNote').textContent = planNotes[choice];
+  $('formError').textContent = '';
+  $('fallback').hidden = true;
+  $('fallback').removeAttribute('href');
+  sheetForm.querySelector('button[type=submit]').textContent =
+    choice === freePlan ? 'Request my free idea' : choice === 'Member' ? 'Continue to membership' : 'Ask about All in';
 }
-$('applyForm').addEventListener('submit',e=>{e.preventDefault();
-  const d={name:$('f-name').value.trim(),feel:$('f-feel').textContent,time:$('f-time').textContent,who:$('f-who').textContent,wish:$('f-wish').value.trim(),contact:$('f-contact').value.trim(),plan:$('f-plan').textContent};
-  const note=$('formNote'),bad=m=>{note.textContent=m;note.classList.add('err');};
-  if(!d.name)return bad('Add your name so we know what to call you.');
-  const mail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.contact),tel=d.contact.replace(/\D/g,'').length>=9;
-  if(!mail&&!tel)return bad('Add a mobile number or an email so we can reach you.');
-  if($('f-hp').value){st.brief=d;location.hash='received';return;}
-  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending';
-  sendBrief(d).then(()=>{st.brief=d;e.target.reset();location.hash='received';})
-    .catch(()=>bad('That did not send. Check your connection and try again, or email hello@tryjeevan.com.'))
-    .finally(()=>{btn.disabled=false;btn.textContent='Begin';});
-});
+function prepareReceipt(data) {
+  const paid = data && data.plan === 'Member' && !!PAY.Member;
+  $('payBox').hidden = !paid;
+  $('payBtn').removeAttribute('href');
+  if (paid) $('payBtn').href=PAY.Member;
+  $('gotName').textContent = data ? 'Thank you, '+data.name+'.' : '';
+  $('delivery').textContent = data ? (data.plan===freePlan ? 'You asked for one free idea. No payment is needed.' :
+    paid ? 'You chose Member. Only complete the next step if you want to subscribe.' :
+    'You asked about All in. We’ll discuss the details before you decide.') : '';
+  if(data) $('mailCopy').href=mailLink(data); else $('mailCopy').removeAttribute('href');
+}
+function mailLink(d){
+  const body=[d.plan,d.name,d.contact,d.wish,d.time,d.who,d.feel].join('\n');
+  return 'mailto:hello@tryjeevan.com?subject='+encodeURIComponent('Jeevan — '+d.plan)+'&body='+encodeURIComponent(body);
+}
+if(sheetForm){
+  choosePlan(freePlan);
+  document.querySelectorAll('a[href="#start"]').forEach(a=>a.addEventListener('click',()=>{
+    if(a.id!=='editBrief') choosePlan(a.dataset.plan || freePlan);
+  }));
+  $('f-plan').addEventListener('click',()=>choosePlan($('f-plan').textContent));
+  sheetForm.addEventListener('input',()=>choosePlan($('f-plan').textContent));
+  sheetForm.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const btn=sheetForm.querySelector('button[type=submit]');
+    if(btn.disabled || $('f-hp').value)return;
+    const d={name:$('f-name').value.trim(),feel:$('f-feel').textContent,time:$('f-time').textContent,who:$('f-who').textContent,wish:$('f-wish').value.trim(),contact:$('f-contact').value.trim(),plan:$('f-plan').textContent};
+    const err = msg => {$('formError').textContent=msg;};
+    if(!d.name)return err('Please add a first name.');
+    if(!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact) || (/^\+?[\d\s().-]+$/.test(d.contact) && /^\d{9,15}$/.test(d.contact.replace(/\D/g,'')))))return err('Please check your email address or phone number.');
+    if(!Object.hasOwn(planNotes,d.plan))return err('Please choose a plan.');
+    const body = new URLSearchParams();
+    for(const [key,id] of Object.entries(SHEET.fields)){
+      const usSuffix=key==='plan' && document.documentElement.lang==='en-US' ? ' (US)' : '';
+      body.append(id,(d[key]||'')+usSuffix);
+    }
+    st.brief=null;
+    const controls=Array.from(sheetForm.querySelectorAll('input,button'));
+    const previous=btn.textContent;
+    controls.forEach(i=>i.disabled=true);btn.textContent='Sending…';err('');
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      if(!SHEET.url)throw Error('Missing endpoint');
+      await fetch(SHEET.url,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',body,signal:controller.signal});
+      if(cur==='start'){
+        st.brief=d;
+        location.hash='received';
+      }
+    } catch {
+      $('fallback').href=mailLink(d);
+      $('fallback').hidden=false;
+      err('Delivery could not be confirmed. Please try again or email this request.');
+    } finally {
+      clearTimeout(timer);
+      controls.forEach(i=>i.disabled=false);btn.textContent=previous;
+    }
+  });
+}
+const drawer=$('siteMenu');
+if(drawer){
+  drawer.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){drawer.open=false;drawer.querySelector('summary').focus();}
+  });
+  document.addEventListener('click',e=>{if(!drawer.contains(e.target)||e.target.closest('a'))drawer.open=false;});
+}
+
 
 /* ---------- sound (all synthesised, no files) ---------- */
 const A={ctx:null,out:null,on:false,noise:null};
@@ -184,7 +258,7 @@ wild|Watch Uluru turn red|Northern Territory, Australia|-25.34|131.04|uluru|The 
   $('wcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#wcats button').forEach(x=>x.classList.toggle('on',x===b));if(sel&&!lit(sel))clear();fly=null;if(A.on)S.tick();});
   $('wLucky').addEventListener('click',()=>{const f=PINS.filter(p=>lit(p)&&p!==sel);select(f[Math.floor(Math.random()*f.length)]);});
   $('pinClose').addEventListener('click',clear);
-  $('pinGo').addEventListener('click',()=>{if(!sel)return;const f=$('f-wish');if(f)f.value=sel.n.charAt(0).toLowerCase()+sel.n.slice(1);location.hash='start';});
+  $('pinGo').addEventListener('click',()=>{if(!sel)return;choosePlan(freePlan);const f=$('f-wish');if(f)f.value=sel.n.charAt(0).toLowerCase()+sel.n.slice(1);location.hash='start';});
   W.addEventListener('pointermove',e=>{const r=W.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;if(e.pointerType==='mouse'){mx=px/w*2-1;my=py/h*2-1;}
     if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*.006;vy=dx*.006;brx=Math.max(-.9,Math.min(.9,brx+dy*.004));lx=e.clientX;ly=e.clientY;tRy=null;}else setHov(e.target===cv?pick(e):null);},{passive:true});
   W.addEventListener('pointerleave',()=>{px=py=-9999;mx=my=0;setHov(null);});
@@ -413,7 +487,7 @@ transformed*=gr*(1.+.75*uLift*nr*nr+rp*.9);`);};return mat;};
       if(A.on)S.tick();});
     $('wLucky').addEventListener('click',()=>{const f=PINS.filter(p=>lit(p)&&p!==sel);select(f[Math.floor(Math.random()*f.length)]);});
     $('pinClose').addEventListener('click',clear);
-    $('pinGo').addEventListener('click',()=>{if(!sel)return;const f=$('f-wish');if(f)f.value=sel.n.charAt(0).toLowerCase()+sel.n.slice(1);location.hash='start';});
+    $('pinGo').addEventListener('click',()=>{if(!sel)return;choosePlan(freePlan);const f=$('f-wish');if(f)f.value=sel.n.charAt(0).toLowerCase()+sel.n.slice(1);location.hash='start';});
     W.addEventListener('pointermove',e=>{const r=W.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;if(e.pointerType==='mouse'){mx=px/w*2-1;my=py/h*2-1;}
       if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;const kx=1/Math.max(110,Rpx);moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*kx;vy=vy*.45+Math.max(-.09,Math.min(.09,dx*kx))*.55;brx=Math.max(-1,Math.min(1,brx+dy*kx*.8));vx=vx*.45+Math.max(-.05,Math.min(.05,dy*kx*.8))*.55;mvT=performance.now();lx=e.clientX;ly=e.clientY;tRy=null;}else setHov(e.target===cv?pick(e):null);},{passive:true});
     W.addEventListener('pointerleave',()=>{px=py=-9999;mx=my=0;setHov(null);});

@@ -183,3 +183,7 @@ p,.journey p,.lead>p:not(.fine,.eyebrow){max-width:none}
 @media(max-width:620px){.cards{grid-template-columns:1fr;gap:32px}.finder{padding:20px 16px}.interests{gap:8px}.interests label{font-size:.85rem;padding:9px 12px}.limit label{width:100%}.limit select{width:100%}}
 @media print{.alternatives,.finder{display:none}.cards{grid-template-columns:1fr 1fr}.scene{max-height:130px}.tripcard{break-inside:avoid}}
 
+
+.brief-options{margin:0 0 18px;border-block:1px solid #aab1a0}
+.brief-options summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:.94rem}
+.brief-options[open] summary{margin-bottom:4px}
