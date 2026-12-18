@@ -51,11 +51,15 @@
       a.href=link.href;
     });
   }
-  function save() {
+  function selectedUrl() {
     const url=new URL(location.href);
     url.search='';url.hash='';
     answers.forEach((a,i)=>url.searchParams.set(keys[i],a));
     if (chosen) url.searchParams.set('pick',chosen.id);
+    return url;
+  }
+  function save() {
+    const url=selectedUrl();
     history.pushState(null,'',url);
     sync(url);
     render(true);
@@ -73,7 +77,7 @@
       chosen=matches.find(x=>x.id===url.searchParams.get('pick'))||matches[0];
       if(!chosen) answers=[];
     }
-    sync(url);render(focus);
+    sync(selectedUrl());render(focus);
   }
   const button = (id,text) => '<button type="button" id="'+id+'" class="pick-quiet">'+text+'</button>';
   function step(n) {
@@ -98,6 +102,8 @@
       answers=[chosen.tags[0],'any','any',String(chosen.pace)];save();
     };
   }
+  const headerPlan = get('nav')?.querySelector('.jv-plan');
+  const initialPlan = headerPlan?.href;
   function result() {
     const t=chosen;
     const [,season,time,tempo]=answers;
@@ -117,10 +123,15 @@
     const aim = ['','An easy pace','A little room for spontaneity','Full days out'][+tempo];
     const tip = t.hint;
     setImg(t);
+    if (headerPlan) {
+      const next = new URL(initialPlan);
+      next.searchParams.set('idea',text);
+      headerPlan.href=next.href;
+    }
     panel.innerHTML='<div class="pick-line"><span class="j-label">Our pick &nbsp; / &nbsp; '+t.location+'</span>'+button('pick-reset','Start again')+'</div>'+
       title(t.title)+'<p class="pick-tag">'+t.days+' days in '+month+' &nbsp; · &nbsp; '+aim+'</p><p>'+t.desc+'</p>'+
       '<p class="pick-tip"><b>Our advice</b> '+tip+'</p>'+
-      '<details class="pick-plan" style="margin:0 0 1.5rem;border-block:1px solid #c4cfca;padding:0"><summary style="font-weight:600;font-size:1rem;padding:13px 0;cursor:pointer">How we’d spend '+t.days+' days</summary><p style="font-size:1rem;margin:0 0 16px">'+t.split+'</p></details><div class="pick-cta"><a class="button" href="'+home+'?idea='+encodeURIComponent(text)+'#start">Get my free trip idea</a>'+
+      '<details class="pick-plan" style="margin:0 0 1.5rem;border-block:1px solid #c4cfca;padding:0"><summary style="font-weight:600;font-size:1rem;padding:13px 0;cursor:pointer">How we’d spend '+t.days+' days</summary><p style="font-size:1rem;margin:0 0 16px">'+t.split+'</p></details><p class="pick-handover">We can plan this around your dates, from the first flight to the last ride home. One idea is free. Full planning and booking come with <a href="'+home+'membership/">membership</a>.</p><div class="pick-cta"><a class="button" href="'+home+'?idea='+encodeURIComponent(text)+'#start">Get my free trip idea</a>'+
       '<a href="'+home+t.path+'">'+route+'</a></div><div class="pick-controls">'+button('pick-edit','Edit answers')+button('pick-share','Copy this pick')+'</div>'+
       '<span id="pick-status" role="status"></span>';
     get('pick-extras').innerHTML=(guide?'<div class="pick-guide"><span class="j-label">'+(t.guide?'Before you book':'More inspiration')+'</span>'+guide+'</div>':'')+
@@ -135,13 +146,17 @@
     };
     get('pick-share').onclick=async()=>{
       const status=get('pick-status');
-      try {await navigator.clipboard.writeText(location.href);status.textContent='Link copied. Send it to your travel companion.';}
-      catch {const input=document.createElement('input');input.readOnly=true;input.value=location.href;input.setAttribute('aria-label','Link to this trip');status.replaceChildren(input);input.select();}
+      try {await navigator.clipboard.writeText(selectedUrl().href);status.textContent='Link copied. Send it to your travel companion.';}
+      catch {const input=document.createElement('input');input.readOnly=true;input.value=selectedUrl().href;input.setAttribute('aria-label','Link to this trip');status.replaceChildren(input);input.select();}
     };
   }
   function render(focus) {
     get('pick-extras').replaceChildren();
-    if (chosen) result(); else step(answers.length);
+    if (chosen) result();
+    else {
+      if (headerPlan) headerPlan.href=initialPlan;
+      step(answers.length);
+    }
     if(get('pick-reset')) get('pick-reset').onclick=()=>{chosen=null;answers=[];save();};
     if(focus) {
       get('pick-question').focus({preventScroll:true});

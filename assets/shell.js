@@ -313,6 +313,21 @@
     return result;
   }};
   ask.onclick=open;
+  for (const link of document.querySelectorAll('a[data-ask]')) {
+    link.addEventListener('click',event=>{
+      if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+         event.button>0 || typeof box.showModal!=='function')return;
+      event.preventDefault();
+      open();
+      if (busy) return;
+      if (!question.value.trim()) {
+        question.value=link.dataset.ask;
+        question.oninput();
+      }
+      question.focus({preventScroll:true});
+      question.setSelectionRange(question.value.length,question.value.length);
+    });
+  }
   get('close').onclick=()=>box.close();
   box.addEventListener('click',e=>{
     if(e.target!==box)return;

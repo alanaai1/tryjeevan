@@ -102,6 +102,10 @@
       const criteria = [...wish.map(label),days ? 'Up to ' + days + ' days' : 'Any length'].join(' · ');
       const message = exact ? 'Allow extra time for flights.' : best ? 'These trips match ' + best + ' of your ' + wish.length + ' interests. We can adapt the rest.' : 'These trips only match the time you have. Try a longer stay or ask us to shorten another route.';
       el('match').textContent = criteria + '. ' + message;
+      if (el('adapt') && el('finder-plan')) {
+        el('adapt').hidden=exact;
+        el('finder-plan').hidden=!exact;
+      }
       showChoice(wish.length || days ? criteria : '');
       if (changed) edited();
       if (changed) {
