@@ -149,3 +149,37 @@ body,.hero,.green,#summary{background:white;color:#111;font:11pt/1.4 Georgia,ser
 h1,.lead h1,h2,h3{font-size:22pt}.lead h1 em{display:inline}.eyebrow,.days,.green .eyebrow,.green .fine{color:#333}
 p,.journey p,.lead>p:not(.fine,.eyebrow){max-width:none}
 }
+
+/* Destination library */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 2.3vw;margin:36px 0 44px}
+.tripcard{display:block;text-decoration:none;min-width:0}
+.scene{position:relative;overflow:hidden;aspect-ratio:1.36;background:var(--sand)}
+.scene img{width:100%;height:100%;transition:transform .5s}
+.scene span{position:absolute;bottom:14px;left:14px;background:var(--paper);padding:5px 13px;font-size:.83rem;font-weight:600;border-radius:28px}
+.tripcard h3{font-size:clamp(2rem,2.6vw,2.75rem);margin:18px 0 10px;line-height:1.07}
+.tripcard h3 span{font-size:.58em;font-family:sans-serif}
+.tripcard p{font-size:1rem}
+.tripcard .fine{font-size:.86rem;line-height:1.5;margin-top:10px}
+.tripcard:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+@media(prefers-reduced-motion:no-preference){.tripcard:hover img{transform:scale(1.04)}}
+.finder{background:var(--sand);margin-top:36px;padding:22px 3%}
+.interests,.limit,.limit label,.alternatives{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.interests label{cursor:pointer;display:inline-flex;gap:8px;align-items:center;border-radius:40px;padding:10px 15px;border:1px solid #788b80;margin:0}
+.interests label:has(input:checked){background:var(--ink);color:var(--paper)}
+.interests input[type=checkbox]{width:16px;min-height:16px;padding:0;margin:0;accent-color:var(--rust)}
+.limit{gap:8px 24px;margin-top:20px}
+.limit label{margin:0}
+.limit select{width:auto;margin:0;min-height:44px;padding:9px 15px}
+#match{max-width:78ch;font-size:.95rem;color:var(--ink)}
+.idea{background:var(--sand);padding:22px 3%;margin-top:16px}
+.idea p{max-width:76ch;margin-top:6px}
+.alternatives{padding-block:34px;justify-content:space-between}
+.attribution{font-size:.8rem;color:#d0ded2;margin-top:30px;max-width:none}
+.hero .lead h1{overflow-wrap:break-word}
+.collection h1{max-width:16ch}
+.collection>p{max-width:64ch}
+.journey h3,.brief h2{overflow-wrap:anywhere}
+@media(max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@media(max-width:620px){.cards{grid-template-columns:1fr;gap:32px}.finder{padding:20px 16px}.interests{gap:8px}.interests label{font-size:.85rem;padding:9px 12px}.limit label{width:100%}.limit select{width:100%}}
+@media print{.alternatives,.finder{display:none}.cards{grid-template-columns:1fr 1fr}.scene{max-height:130px}.tripcard{break-inside:avoid}}
+

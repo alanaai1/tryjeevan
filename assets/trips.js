@@ -35,6 +35,72 @@
     const idea = new URLSearchParams(location.search).get('idea');
     if (idea && idea.length <= 90) fields.place.value = idea;
   }
+  if (view === 'destinations') {
+    const finder = document.querySelector('.finder');
+    const cards = Array.from(document.querySelectorAll('.tripcard'));
+    const interests = Array.from(el('wants').querySelectorAll('input'));
+    const group = document.querySelector('.cards');
+    function rank() {
+      const wish = interests.filter(input => input.checked).map(input => input.value);
+      const days = Number(el('length').value);
+      const sorted = cards.map(card => {
+        const tags = card.dataset.tags.split(' ');
+        const score = wish.filter(tag => tags.includes(tag)).length;
+        return {card,score, fits:!days || Number(card.dataset.days) <= days};
+      }).sort((a,b) => Number(b.fits) - Number(a.fits) || b.score - a.score);
+      const exact = sorted.filter(x => x.fits && x.score === wish.length);
+      for (const item of sorted) {
+        item.card.hidden = exact.length ? !exact.includes(item) : !item.fits;
+        group.appendChild(item.card);
+      }
+      const message = !exact.length
+        ? 'No route fits every interest in that time. Showing the closest options within your trip length. Ask us to adapt one.'
+        : exact.length === 1 ? 'One itinerary matches.' : exact.length + ' itineraries match.';
+      el('match').textContent = message + ' Allow extra time for flights.';
+    }
+    el('clear').addEventListener('click', () => {
+      interests.forEach(input => {input.checked = false;});
+      el('length').value = '0';
+      rank();
+    });
+    finder.addEventListener('change',rank);
+    finder.hidden = false;
+    rank();
+  }
+  if (!['home','destinations','japan','compare'].includes(view)) {
+    const chooser = document.querySelector('.chooser');
+    const options = Array.from(chooser.querySelectorAll('input'));
+    const ideas = Array.from(document.querySelectorAll('.idea'));
+    const requested = new URLSearchParams(location.search).get('interest');
+    const selected = options.find(option => option.value === requested);
+    if (selected) selected.checked = true;
+    function adapt() {
+      let index = options.findIndex(option => option.checked);
+      if (index < 0) index = 0;
+      ideas.forEach((idea,n) => { idea.hidden = n !== index; });
+      selection = ideas[index].querySelector('b').textContent;
+      el('picked').textContent = fields.place.value + ' · ' + selection;
+      el('copied').textContent = '';
+      edited();
+    }
+    chooser.hidden = false;
+    chooser.addEventListener('change',adapt);
+    adapt();
+    el('share').hidden = el('print').hidden = false;
+    el('print').addEventListener('click', () => window.print());
+    el('share').addEventListener('click', async () => {
+      const link = new URL(location.pathname,location.origin);
+      link.searchParams.set('interest',options.find(input => input.checked).value);
+      link.hash = 'route';
+      try {
+        await navigator.clipboard.writeText(link.href);
+        el('copied').textContent = 'Link copied with your chosen activity. Your enquiry details stay private.';
+      } catch {
+        el('copied').textContent = 'Copy this route link: ' + link.href;
+      }
+    });
+  }
+
   if (view === 'japan') {
     const chooser = document.querySelector('.chooser');
     const focusText = {
