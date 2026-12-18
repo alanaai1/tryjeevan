@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-wish]').forEach(a=>a.addEventListener('click',()=>{const f=document.getElementById('f-wish');if(f)f.value=a.dataset.wish;}));
