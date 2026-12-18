@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin the Globe | Bucket List Travel Inspiration | Jeevan UK</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryjeevan.com/#org","name":"Jeevan","alternateName":["Try Jeevan","Jeevan travel"],"url":"https://tryjeevan.com/","email":"hello@tryjeevan.com","description":"Jeevan offers personal travel planning in the United Kingdom and United States. Start with a free trip idea or join for ongoing planning and booking.","areaServed":["GB","US"]},{"@type":"WebSite","@id":"https://tryjeevan.com/#site","url":"https://tryjeevan.com/","name":"Jeevan","publisher":{"@id":"https://tryjeevan.com/#org"}},{"@type":"Service","name":"Jeevan membership","serviceType":"Trip planning and booking membership","provider":{"@id":"https://tryjeevan.com/#org"},"areaServed":"GB","description":"Jeevan (tryjeevan.com) is a UK travel membership. For £95 a month a team plans and books your trips and experiences around who you are: flights, hotels, restaurants, activities.","offers":[{"@type":"Offer","name":"A taste","price":"0","priceCurrency":"GBP","description":"Trip ideas made for you, by text.","url":"https://tryjeevan.com/membership/"},{"@type":"Offer","name":"Member","price":"95","priceCurrency":"GBP","description":"Per month. Every trip planned and booked around you.","url":"https://tryjeevan.com/membership/"},{"@type":"Offer","name":"All in","price":"950","priceCurrency":"GBP","description":"Per month. Your own planner.","url":"https://tryjeevan.com/membership/"}],"@id":"https://tryjeevan.com/membership/#service","url":"https://tryjeevan.com/membership/"}]}</script>
+<meta name="description" content="Explore our interactive globe for holiday ideas, from the northern lights to Kyoto. Pick an experience to start planning with Jeevan.">
+<link rel="canonical" href="https://tryjeevan.com/discover/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryjeevan.com/discover/">
+<meta property="og:title" content="Spin the Globe | Bucket List Travel Inspiration | Jeevan UK">
+<meta property="og:description" content="Explore our interactive globe for holiday ideas, from the northern lights to Kyoto. Pick an experience to start planning with Jeevan.">
+<meta property="og:image" content="https://tryjeevan.com/img/stars.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/jeevan-v2.css">
+<link rel="alternate" hreflang="en-gb" href="https://tryjeevan.com/discover/">
+<link rel="alternate" hreflang="en-us" href="https://tryjeevan.com/us/discover/">
+<link rel="alternate" hreflang="x-default" href="https://tryjeevan.com/discover/">
+</head>
+<body data-page="home">
+
+<div class="ring" id="ring" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="/">Jeevan</a>
+    <div class="links">
+      <a href="/experiences/">Experiences</a>
+      <a href="/membership/">Membership</a>
+      <a href="/how-it-works/">How we work</a>
+      <button class="snd" id="sndBtn" aria-pressed="false">Sound off</button>
+      <a class="cta" href="/#start">Plan a trip</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<main class="page on" id="p-home">
+  <section class="world" id="world">
+    <h1 data-split>Live life</h1>
+    <canvas id="globe" aria-label="A globe you can spin. Each light is an experience."></canvas>
+    <div hidden><b id="wCount"></b><span id="wRead"></span><div id="wchap"><span id="wNo"></span><h2 id="wName"></h2><p id="wLine"></p><span id="wCt"></span></div><div id="wcats"></div><i id="wBar"></i></div>
+    <div id="wlabs"></div>
+    <span class="hand wtip">spin it. tap a light to open it.</span>
+    <div class="wside"><button class="btn line" id="wLucky">Surprise me</button></div>
+    <div class="pintip" id="pinTip"><b></b><img id="tipImg" alt=""><span></span></div>
+    <aside class="pincard" id="pinCard" aria-live="polite">
+      <button class="x2" id="pinClose" aria-label="Close">×</button>
+      <img id="pinImg" alt="">
+      <div class="tx"><span class="label" id="pinPlace"></span><strong id="pinLine"></strong><p id="pinSub"></p><button class="btn" id="pinGo">Plan this</button></div>
+    </aside>
+    <div class="foot">
+      <span class="defn"><b>जीवन</b> jeevan · noun · life</span>
+      <p>Bucket list holidays, planned for you.</p>
+      <form class="go"><input placeholder="Your first name" autocomplete="off" aria-label="Your first name"><button class="btn" type="submit">Begin</button></form>
+      <span class="wcue">Scroll ↓</span>
+    </div>
+  </section>
+
+
+  <section class="oneday">
+    <div class="od-in">
+      <p class="odx" id="odP" role="button" tabindex="0" aria-label="One day. Tap to replay"><span id="odW">One day</span></p>
+      <p class="hand od-d">12 February.</p>
+      <p class="od-s">You've been saying it for years. We put a date on it.</p>
+      <a class="btn" href="#start">Put a date on it</a>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="wrap">
+      <h2 class="huge">We are your<br>partners in this.</h2>
+      <p class="hand lede">not three ideas and good luck. the whole thing, planned around who you are.</p>
+      <div class="whole">
+        <div class="wh-list">
+          <p class="hand">we sort</p>
+          <ul><li>Flights</li><li>Hotels</li><li>Restaurants</li><li>Activities</li><li>Guides</li><li>Kit</li><li>Getting around</li><li>Changes while you're away</li></ul>
+          <p class="wh-n">All of it chosen for you: what you love, what scares you, how you like to travel.</p>
+        </div>
+        <div class="wh-day">
+          <figure style="background-image:url(/img/s/lapland.jpg)"><span class="hand">a day we planned</span></figure>
+          <h3>Lapland, day two</h3>
+          <ol>
+            <li><b>07:30</b><span>Breakfast at the cabin</span></li>
+            <li><b>10:00</b><span>Husky sled. Your guide meets you at the door</span></li>
+            <li><b>13:00</b><span>Lunch by the fire, booked</span></li>
+            <li><b>16:00</b><span>Sauna, then the frozen lake</span></li>
+            <li><b>19:30</b><span>Table for two, where the locals eat</span></li>
+            <li><b>22:00</b><span>Out for the lights</span></li>
+          </ol>
+          <p class="hand wh-f">cloud rolled in? we've already moved it to tomorrow.</p>
+        </div>
+      </div>
+      <div class="pcta"><a class="btn" href="#start">Begin</a><a class="more" href="/how-it-works/">See how we work</a></div>
+    </div>
+  </section>
+
+  <section class="tight"><div class="wrap"><div class="travel-guide"><p class="guide-kicker">Personal travel planning</p><p>Have a destination in mind? <a href="/#start">Request a free idea</a> or <a href="/japan/">plan two weeks in Japan</a>.</p><h2>Big travel dreams. One team to plan them.</h2><p>Jeevan is a travel planning membership for people in the UK who want to make their bucket list happen without spending evenings comparing flights, hotels and tours. Tell us what you have always wanted to do, when you are free and how you like to travel. We send ideas with the price and plan and book the details when you say yes.</p><p>Whether you want a once-in-a-lifetime holiday, a milestone birthday trip or more weekends away, we can build it around you. Start with free ideas, or join Member at £95 a month for ongoing planning and booking.</p><h3>Trips to put on your bucket list</h3><ul class="guide-list"><li><a href="/experiences/sleep-under-the-northern-lights-lapland/">Northern lights in Lapland</a></li><li><a href="/experiences/walk-to-everest-base-camp-khumbu/">Everest Base Camp trek</a></li><li><a href="/experiences/summit-kilimanjaro-kilimanjaro/">Kilimanjaro trekking</a></li><li><a href="/experiences/walk-the-inca-trail-machu-picchu/">Inca Trail to Machu Picchu</a></li><li><a href="/experiences/raft-the-grand-canyon-arizona/">Grand Canyon rafting</a></li><li><a href="/experiences/get-lost-in-tokyo-tokyo/">Personalised Japan trip</a></li></ul><div class="guide-links"><a href="/experiences/">Explore all bucket list holiday ideas</a><a href="/how-it-works/">How our personal travel planning works</a><a href="/membership/">See travel membership pricing</a></div></div></div></section>
+  <section class="price tiersec" id="tiers">
+    <div class="wrap">
+      <p class="hand top">pick your pace</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>A taste</h3>
+          <p class="amt"><b>£0</b><span>free</span></p>
+          <p class="hand">see how we think</p>
+          <ul><li>Tell us about you</li><li>Ideas made for you, by text</li><li>No card. No catch.</li></ul>
+          <a class="btn line" href="#start" data-plan="A taste">Get ideas free</a>
+          <small>want it planned, booked and looked after? that's Member.</small>
+        </div>
+        <div class="tier main">
+          <span class="flag hand">start here</span>
+          <h3>Member</h3>
+          <p class="amt"><b>£95</b><span>a month</span></p>
+          <p class="hand">your partners in this</p>
+          <ul><li>Every trip planned around who you are</li><li>Flights, hotels, restaurants, activities: booked for you</li><li>Your own team on text, before and while you're away</li><li>Every pound comes off your trips</li><li>Don't love your first three ideas? First month back</li></ul>
+          <a class="btn" href="#start" data-plan="Member">Become a member</a>
+          <small>first 100 keep £95 a month for life. cancel any time.</small>
+        </div>
+        <div class="tier">
+          <h3>All in</h3>
+          <p class="amt"><b>£950</b><span>a month</span></p>
+          <p class="hand">a life, fully planned</p>
+          <ul><li>One planner who is yours alone</li><li>A year of firsts, mapped out with you</li><li>Ideas whenever you ask</li><li>Go-this-weekend plans</li><li>Every pound comes off your trips</li></ul>
+          <a class="btn line" href="#start" data-plan="All in">Ask about All in</a>
+          <small>by conversation. a handful of places.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo mid tall last">
+    <img class="bg" data-img="stars" alt="A sky full of stars" loading="lazy">
+    <div class="scrim even"></div>
+    <div class="wrap col center">
+      <p class="pre">At the end, you won't stress about the email you missed.</p>
+      <h2 class="huge">You'll remember this.</h2>
+      <form class="go"><input placeholder="Your first name" autocomplete="off" aria-label="Your first name"><button class="btn light" type="submit">Begin</button></form>
+    </div>
+  </section>
+</main>
+<main class="page" id="p-start">
+  <section class="inner">
+    <div class="wrap col" style="gap:40px;max-width:980px">
+      <div class="col" style="gap:10px">
+        <h2 class="shout">Tell us about you.</h2>
+        <p class="hand" style="transform:rotate(-1.5deg);transform-origin:left;margin:0">two minutes. fill the gaps. tap the underlined words to change them.</p>
+      </div>
+      <form id="applyForm" class="letter">
+        <span>I'm <input id="f-name" name="name" autocomplete="given-name" placeholder="your name" aria-label="Your name" required>.</span>
+        <span>I want to feel <button type="button" class="pick" id="f-feel" data-opts="alive|scared|calm|strong|lost">alive</button>.</span>
+        <span>I have <button type="button" class="pick" id="f-time" data-opts="a long weekend|a week|two weeks|a month">a week</button>, and I'd go <button type="button" class="pick" id="f-who" data-opts="alone|with a friend|with my partner|with whoever you find">alone</button>.</span>
+        <span>I've always wanted to <input class="long" id="f-wish" name="wish" autocomplete="off" placeholder="say it out loud" aria-label="Something you have always wanted to do">.</span>
+        <span>Text me on <input class="long" id="f-contact" name="contact" autocomplete="off" placeholder="mobile or email" aria-label="Mobile or email" required>.</span>
+        <span>I'm in for <button type="button" class="pick" id="f-plan" data-opts="A taste|Member|All in">A taste</button>.</span>
+        <input id="f-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="send">
+          <button class="btn" type="submit">Begin</button>
+          <span class="hand">nothing to pay yet. three ideas in two days.</span>
+        </div>
+        <p class="soft fine" id="formNote">We use this only to plan your ideas and reply to you. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<main class="page" id="p-received">
+  <section class="got">
+    <div class="wrap">
+      <p class="hand" style="font-size:2.4rem;transform:rotate(-3deg);transform-origin:left;margin:0">got it,</p>
+      <h2 class="huge" id="gotName">Thank you.</h2>
+      <p class="hand" style="font-size:2rem;margin:26px 0 0">we’ll be in touch by text or email.</p>
+      <div class="paybox" id="payBox" hidden>
+        <p class="hand" style="font-size:1.7rem;margin:34px 0 14px">one last step to start your membership.</p>
+        <a class="btn" id="payBtn" href="#" rel="noopener">Start for £95 a month</a>
+        <p style="font-size:.8rem;opacity:.65;margin-top:12px;max-width:none">Secure payment by Stripe. Cancel any time. Don't love your first three ideas? First month back.</p>
+      </div>
+      <div style="padding-top:44px"><a class="btn line light2" href="/how-it-works/">See how we work</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MANIFESTO ============ -->
+
+<!-- ============ JOURNEYS ============ -->
+
+<!-- ============ MEMBERSHIP ============ -->
+
+<!-- ============ START ============ -->
+
+<!-- ============ RECEIVED ============ -->
+
+
+<!-- ============ HOW ============ -->
+
+<!-- ============ PRIVACY ============ -->
+
+<!-- ============ TERMS ============ -->
+
+<footer><div class="wrap"><div class="fmark">Jeevan</div><div class="frow"><span><b>जीवन</b> means life. Go and live it.</span><span class="fdef">Jeevan (tryjeevan.com) is a UK travel membership. For £95 a month a team plans and books your trips and experiences around who you are: flights, hotels, restaurants, activities.</span><span class="flinks"><a href="/japan/">Japan</a><a href="/compare/">Compare quotes</a><a href="/discover/">Spin the globe</a><a href="/how-it-works/">How we work</a><a href="/membership/">Membership</a><a href="/experiences/">Experiences</a><a href="/faq/">Questions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/us/" hreflang="en-us">United States</a><a href="mailto:hello@tryjeevan.com">hello@tryjeevan.com</a></span></div><p class="cred">Photography from Unsplash and Wikimedia Commons. Credits (Wikimedia Commons) · <a href="https://commons.wikimedia.org/wiki/File:AFF_Level_1_-_Skydive_Langar.jpg" target="_blank" rel="noopener">Skydive</a>: Tony Danbury, CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Kilimanjaro_(2965011512).jpg" target="_blank" rel="noopener">Kilimanjaro</a>: Matt Kieffer, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Maasai_Dance.jpg" target="_blank" rel="noopener">Maasai</a>: Erasmus Kamugisha, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Night_Panorama_in_Wadi_Rum.jpg" target="_blank" rel="noopener">Wadi Rum</a>: Faraheed, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Hikers_watching_sunrise_at_Mount_Pulag_summit.jpg" target="_blank" rel="noopener">Sunrise ridge</a>: CarolynCapillo, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Jump_in_Cala_Comte.jpg" target="_blank" rel="noopener">Cliff dive</a>: Moffarej12, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Jumping_into_Lake_Motosu_-_2018_(43570190795).jpg" target="_blank" rel="noopener">Lake jump</a>: Big Ben in Japan, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Campfire_(15622054469).jpg" target="_blank" rel="noopener">Campfire</a>: Tony Webster, CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Peru_Machu_Picchu_Sunrise_2.jpg" target="_blank" rel="noopener">Machu Picchu</a>: Allard Schmidt, Public domain · <a href="https://commons.wikimedia.org/wiki/File:JS_Canoing_Brasil.jpg" target="_blank" rel="noopener">Amazon</a>: Edgar Michahelles, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gauchos-alegrete-1969.jpg" target="_blank" rel="noopener">Gauchos</a>: Gauchoguy, CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_ride_at_sunrise_in_Cappadocia.JPG" target="_blank" rel="noopener">Cappadocia</a>: Wolfgang Moroder, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park,_Colorado_River_Running_A_Rapid_3767_-_Flickr_-_Grand_Canyon_NPS.jpg" target="_blank" rel="noopener">Grand Canyon</a>: Grand Canyon National Park, Public domain · <a href="https://commons.wikimedia.org/wiki/File:By_ovedc_%26_anat_-_Moraine_Lake_-_15.jpg" target="_blank" rel="noopener">Banff</a>: Ovedc, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Watching_Sunset_Salar_de_Uyuni_Bolivia_Luca_Galuzzi_2006.jpg" target="_blank" rel="noopener">Uyuni</a>: Luca Galuzzi, CC BY-SA 2.5 · <a href="https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_snorkeling_23.jpg" target="_blank" rel="noopener">Reef</a>: Dmitry Brant, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Uluru_sunset_glow.jpg" target="_blank" rel="noopener">Uluru</a>: Brett Stanley, CC BY-SA 4.0</p></div></footer>
+
+<div class="mbar" id="mbar"><a class="btn block" href="/#start">Plan a trip</a></div>
+
+
+<script src="/assets/jeevan-gb-v2.js"></script>
+<script src="/assets/motion-v2.js"></script>
+<script src="/assets/wish-v2.js"></script>
+</body>
+</html>
