@@ -65,7 +65,12 @@ function prepareReceipt(data) {
   const paid = data && data.plan === 'Member' && !!PAY.Member;
   $('payBox').hidden = !paid;
   $('payBtn').removeAttribute('href');
-  if (paid) $('payBtn').href=PAY.Member;
+  if (paid) {
+    // A matching reference helps the desk locate the trip. It never proves payment.
+    const checkout = new URL(PAY.Member);
+    if (/^JV-[A-F0-9]{12}$/.test(data.ref)) checkout.searchParams.set('client_reference_id',data.ref);
+    $('payBtn').href=checkout.href;
+  }
   $('gotName').textContent = data ? 'Thank you, '+data.name+'.' : '';
   $('delivery').textContent = data ? 'Request saved · '+data.ref+'. ' +
     (data.plan===freePlan ? 'You asked for one free idea. No payment is needed.' :
