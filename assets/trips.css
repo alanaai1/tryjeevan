@@ -156,11 +156,11 @@ p,.journey p,.lead>p:not(.fine,.eyebrow){max-width:none}
 .scene{position:relative;overflow:hidden;aspect-ratio:1.36;background:var(--sand)}
 .scene img{width:100%;height:100%;transition:transform .5s}
 .scene span{position:absolute;bottom:14px;left:14px;background:var(--paper);padding:5px 13px;font-size:.83rem;font-weight:600;border-radius:28px}
-.tripcard h3{font-size:clamp(2rem,2.6vw,2.75rem);margin:18px 0 10px;line-height:1.07}
-.tripcard h3 span{font-size:.58em;font-family:sans-serif}
+.tripcard h2{font-size:clamp(2rem,2.6vw,2.75rem);margin:18px 0 10px;line-height:1.07}
+.tripcard h2 span{font-size:.58em;font-family:sans-serif}
 .tripcard p{font-size:1rem}
 .tripcard .fine{font-size:.86rem;line-height:1.5;margin-top:10px}
-.tripcard:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.tripcard:hover h2{text-decoration:underline;text-decoration-thickness:1px}
 @media(prefers-reduced-motion:no-preference){.tripcard:hover img{transform:scale(1.04)}}
 .finder{background:var(--sand);margin-top:36px;padding:22px 3%}
 .interests,.limit,.limit label,.alternatives{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -187,3 +187,5 @@ p,.journey p,.lead>p:not(.fine,.eyebrow){max-width:none}
 .brief-options{margin:0 0 18px;border-block:1px solid #aab1a0}
 .brief-options summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:.94rem}
 .brief-options[open] summary{margin-bottom:4px}
+
+.tripcard h2+p{margin-top:0} .guide-option{font-weight:400} .guide-option input[type=checkbox]{display:inline;width:auto;min-height:auto;margin:0 .35em 0 0;accent-color:var(--ink)} #picked{margin:0 0 16px} #picked a{margin-left:12px}
