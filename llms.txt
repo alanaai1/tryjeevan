@@ -1,23 +1,38 @@
 # Jeevan
 
-> Jeevan (tryjeevan.com) is a UK travel membership. For £95 a month a team plans and books your trips and experiences around who you are: flights, hotels, restaurants, activities.
+> Jeevan offers personal travel planning for people in the UK and the US. Travellers can try a sample itinerary, compare two quotes or request one free trip idea by email or text. Full planning and booking are membership services.
 
-## How it works
-- You tell us about you: what you love, what scares you, when you are free.
-- We watch your free dates and prices all year.
-- When they line up, we text you trip ideas made for you, with the price.
-- You say yes. We plan and book all of it and stay on text while you are away.
+## Plan a trip
 
-## Prices
-- A taste: free. Trip ideas made for you, by text.
-- Member: £95 a month. Every trip planned and booked around you. Cancel any time.
-- All in: £950 a month. Your own planner. By conversation.
-- In the US: Member is $149 a month and All in is $1,490 a month. US pages: https://tryjeevan.com/us/
-- The trip itself is paid at cost. You see the price before anything is booked.
+- [UK holidays](https://tryjeevan.com/)
+- [US vacations](https://tryjeevan.com/us/)
+- [UK trip finder](https://tryjeevan.com/destinations/)
+- [US trip finder](https://tryjeevan.com/us/destinations/)
+- [UK quote comparison](https://tryjeevan.com/compare/)
+- [US quote comparison](https://tryjeevan.com/us/compare/)
+- [UK experience directory](https://tryjeevan.com/experiences/)
+- [US experience directory](https://tryjeevan.com/us/experiences/)
 
-## Who it is for
-- People in the UK and the US who keep saying "one day" and never get round to booking it.
+## Sample itineraries
 
-## Contact
-- Website: https://tryjeevan.com/
-- Email: hello@tryjeevan.com
+These routes are examples. They do not indicate availability, guaranteed activities or confirmed prices.
+
+- Japan · [UK](https://tryjeevan.com/japan/) · [US](https://tryjeevan.com/us/japan/)
+- Kenya · [UK](https://tryjeevan.com/kenya/) · [US](https://tryjeevan.com/us/kenya/)
+- Peru · [UK](https://tryjeevan.com/peru/) · [US](https://tryjeevan.com/us/peru/)
+- Costa Rica · [UK](https://tryjeevan.com/costa-rica/) · [US](https://tryjeevan.com/us/costa-rica/)
+- Finland · [UK](https://tryjeevan.com/finland/) · [US](https://tryjeevan.com/us/finland/)
+- Thailand · [UK](https://tryjeevan.com/thailand/) · [US](https://tryjeevan.com/us/thailand/)
+- Canada · [UK](https://tryjeevan.com/canada/) · [US](https://tryjeevan.com/us/canada/)
+- Italy · [UK](https://tryjeevan.com/italy/) · [US](https://tryjeevan.com/us/italy/)
+- Vietnam · [UK](https://tryjeevan.com/vietnam/) · [US](https://tryjeevan.com/us/vietnam/)
+
+## Costs and terms
+
+A taste is one free idea. Member costs £95 per month in the UK or $149 in the US. All in costs £950 or $1,490 per month respectively and is agreed in writing. Trips have separate prices and terms. Nothing is booked until the customer agrees.
+
+- [UK membership](https://tryjeevan.com/membership/)
+- [US membership](https://tryjeevan.com/us/membership/)
+- [Terms and membership credits](https://tryjeevan.com/terms/)
+- [Privacy](https://tryjeevan.com/privacy/)
+- Contact hello@tryjeevan.com
