@@ -95,6 +95,11 @@
     } finally { clearTimeout(t); }
   }
   let session = false;
+  // Remember only whether this tab has an active chat across page changes.
+  const active = () => { try { return sessionStorage.getItem('jv-active')==='1'; } catch { return false; } };
+  function remember(value){
+    try { if(value) sessionStorage.setItem('jv-active','1'); else sessionStorage.removeItem('jv-active'); } catch {}
+  }
   async function save(event) {
     return serial(async()=>{
       if (!session) await api('start');
@@ -102,7 +107,7 @@
       try { result = await api('send',{market,page,...event}); }
       catch (e) { session=false; throw e; }
       if (!result.saved || !/^JV-[A-F0-9]{12}$/.test(result.ref)) throw Error('unconfirmed');
-      session=true;
+      session=true;remember(true);
       return result;
     });
   }
@@ -186,7 +191,7 @@
     bottom();
   }
   const tips=document.createElement('script');
-  tips.src='/assets/desk-tips.js?v=1';
+  tips.src='/assets/desk-tips.js?v=2';
   tips.onload=()=>{
     const specific=/^\/(us\/)?(canada|costa-rica|finland|italy|japan|kenya|peru|thailand|vietnam)\/$/.test(page);
     for (const q of [specific?'What would you change about this trip?':'Help me choose a destination','How do I compare two quotes?','How much does planning cost?']) {
@@ -199,7 +204,7 @@
     if (events.length) {rendered='';paint({events,ref});}
   };
   function paint(result) {
-    ref=result.ref||'';
+    ref=result.ref||'';remember(!!ref);
     events=result.events;
     const key=ref+'|'+events.length;
     if (rendered===key) return;
@@ -223,7 +228,10 @@
         bubble(log,'','Dot · Jeevan',e.body);
       } else bubble(log,'note','',e.body);
     }
-    if (ref && events.at(-1)?.kind!=='reply') bubble(log,'note','','Saved for Dot’s next check. You can leave this page and come back later.');
+    if (ref && events.at(-1)?.kind!=='reply') {
+      const urgent = previous.length && /\b(urgent|emergency|danger|stranded|missed my flight|injured)\b/i.test(previous.at(-1));
+      bubble(log,'note','',urgent ? 'Saved. This chat is checked hourly. For urgent help, contact local emergency services or your travel provider directly.' : 'Saved for Dot’s next check. You can leave this page and come back later.');
+    }
     if (ref) bottom();
     if (!box.open && events.at(-1)?.kind==='reply') {
       ask.classList.add('unread');ask.setAttribute('aria-label','Read the reply from Jeevan');
@@ -289,7 +297,7 @@
       }
       notice('Saved · '+ref);
       await refresh();
-      if (rendered.startsWith(ref+'|')) notice();
+      if (ref && rendered.startsWith(ref+'|')) notice();
     } catch (e) {
       notice(e.message==='cookies'?'Allow the chat cookie to save here, or email us instead.':
         e.message==='slow_down'?'Please wait a minute and send again.':
@@ -315,5 +323,5 @@
   setInterval(()=>{if((box.open||ref)&&!document.hidden&&!busy)refresh();},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(box.open||ref))refresh();});
   window.addEventListener('hashchange',()=>{compact();if(location.hash==='#chat')open();});
-  if(location.hash==='#chat')open();
+  if(location.hash==='#chat')open();else if (active()) refresh();
 })();

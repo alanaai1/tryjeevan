@@ -151,6 +151,14 @@
           return link('I’d allow ' + route.days + ' days on the ground for the full ' + route.name + ' route, plus international travel. ' + route.short, dest + '#route', 'See the ' + route.name + ' itinerary');
         }
         if (/\b(which is better|can i fly|can we fly|are there|is it true|do they|does it|can i bring|can we bring|is there|do i need|is .* near|how far|how do i|how do we|currency|cash|have you|when do|restaurant recommendations|do you have)\b/.test(q)) return null;
+        if (route.slug === 'costa-rica' && /\b(monteverde|birds?|cloud forest|wildlife|forest)\b/.test(q) && /\b(beach|coast|sea)\b/.test(q)) {
+          return link('I’d keep two mornings in Monteverde. Take a guide on the first walk, then give yourself another chance to spot what you missed. If you already have two mornings there, I’d spend the extra night by the sea at Manuel Antonio.', dest+'#route','See the Costa Rica route');
+        }
+        if (route.slug === 'costa-rica' && /\b(birds?|birdwatching|naturalist|guides?|unguided)\b/.test(q)) {
+          return link('I’d put the guide budget into your first morning in Monteverde. Ask for a slow walk focused on birds, then leave a second morning free to revisit a quiet stretch of trail on your own.',dest+'#route','Explore the forest stops');
+        }
+        // A match on one subject alone can be misleading when the visitor asks for a comparison.
+        if (/\b(vs|versus|between|rather than|or another)\b/.test(q) && !route.extras.some(([test])=>test.test(q))) return null;
         const extra = route.extras.find(([test]) => test.test(q));
         if (days && days < 5 && !extra) return link('I’d choose one base and skip the longer transfers. For ' + route.name + ', start with ' + route.highlight + ' and build the rest of your time around that.', dest + '#route','See the full route for context');
         if (extra) {
