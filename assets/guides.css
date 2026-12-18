@@ -65,3 +65,45 @@
 .j-lead figcaption{padding-left:14px;padding-bottom:12px}
 }
 @media print{.j-body,.j-plan .wrap,.j-lead{display:block}.j-body aside,.j-plan,.j-strip,.j-lead figure{display:none}.j-body section{break-inside:avoid}}
+
+/* Questions surfaced by travelers. All content and links work without JS. */
+.j-qa-home{background:#f3f5f1;padding:clamp(48px,6.4vw,100px) 0;scroll-margin-top:0}
+.j-qa-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.85fr);gap:7%}
+.j-qa-intro h2{font-size:clamp(2.75rem,4.3vw,4.7rem);max-width:13ch;line-height:1.02;letter-spacing:-.045em}
+.j-qa-intro p{max-width:34ch;margin:1.25rem 0;color:var(--soft);font-size:1.03rem}
+.j-qa-list details{border-top:1px solid #c5d1cf;margin:0;padding:0}
+.j-qa-list details:last-child{border-bottom:1px solid #c5d1cf}
+.j-qa-list summary,.j-discuss summary{list-style:none;display:grid;align-items:center;gap:16px;line-height:1.4;cursor:pointer}
+.j-qa-list summary::-webkit-details-marker,.j-discuss summary::-webkit-details-marker{display:none}
+.j-qa-list summary{grid-template-columns:112px 1fr 24px;padding:23px 0;font-size:clamp(1.08rem,1.36vw,1.36rem);font-weight:500;letter-spacing:-.014em}
+.j-qa-list summary .j-label{font-size:.76rem}
+.j-qa-list summary:after,.j-discuss summary:after{content:"";display:block;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat}
+.j-qa-list details[open] summary:after,.j-discuss[open] summary:after{background-size:100% 1.6px,0 0}
+.j-qa-list summary:hover,.j-discuss summary:hover,.j-qa-list details[open] summary,.j-qa-anchor:hover,.j-meta a:hover{color:var(--rust)}
+.j-qa-list details div{padding:0 40px 26px 128px}
+.j-qa-list p{margin:0 0 .8rem;font-size:1.04rem;line-height:1.68;max-width:59ch}
+.j-qa-list a,.j-meta a,.j-qa-anchor{font-weight:550;text-underline-offset:4px;text-decoration-thickness:1px}
+.j-qa-list a{font-size:.98rem}
+.j-qa-anchor{color:var(--rust)}
+.j-jump a.j-qa-anchor{margin-left:auto}
+.j-body section.j-qa{margin:clamp(45px,5.3vw,82px) 0 48px}
+.j-body .j-qa h2{margin:0 0 1.6rem}
+.j-qa-item{padding:25px 0 27px;border-top:1px solid var(--line);scroll-margin-top:32px}
+.j-body .j-qa-item h3{font:500 clamp(1.25rem,1.56vw,1.57rem)/1.36 "DM Sans",Arial,sans-serif;letter-spacing:-.019em;margin:0;max-width:52ch}
+.j-body .j-qa-item p{margin:11px 0 0}
+.j-discuss{border-top:1px solid var(--line);font-size:.94rem;padding:0;line-height:1.55}
+.j-discuss summary{display:inline-grid;grid-template-columns:auto 15px;padding:16px 0;color:var(--soft);gap:12px;font-weight:500}
+.j-discuss summary:after{width:12px;height:12px}
+.j-body .j-discuss p{margin:0 0 12px;font-size:.95rem;line-height:1.6;color:var(--soft)}
+.j-discuss ul{margin:0;padding:0 0 0 1.15rem}.j-discuss li{margin:8px 0}.j-discuss li::marker{color:var(--rust)}
+.j-meta a{color:var(--rust);padding:.2rem 0}
+@media(max-width:1070px){.j-qa-layout{gap:4%}.j-jump a.j-qa-anchor{margin-left:0}}
+@media(max-width:860px){.j-qa-layout{display:block}.j-qa-intro h2{max-width:25ch}.j-qa-intro p{max-width:58ch;margin:16px 0 30px}.j-meta{align-items:baseline}}
+@media(max-width:665px){
+ .j-qa-list summary{grid-template-columns:1fr 18px;gap:7px 15px;font-size:1.12rem;padding:20px 0}
+ .j-qa-list summary:after{grid-column:2;grid-row:1/3}.j-qa-list summary .j-label{grid-column:1}
+ .j-qa-list details div{padding:0 14px 23px 0}.j-qa-list p{font-size:1rem}
+ .j-qa-item{padding:21px 0 26px}.j-body .j-qa-item h3{font-size:1.22rem}
+ .j-meta{row-gap:9px}.j-meta a{flex-basis:100%}
+}
+@media print{.j-discuss,.j-meta a{display:none}.j-qa-item{break-inside:avoid}}
