@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/jeevan-v2.css">
+<link rel="stylesheet" href="/assets/jeevan-v2.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryjeevan.com/us/"},{"@type":"ListItem","position":2,"name":"Experiences","item":"https://tryjeevan.com/us/experiences/"},{"@type":"ListItem","position":3,"name":"Live over the water","item":"https://tryjeevan.com/us/experiences/live-over-the-water-maldives/"}]},{"@type":"TouristTrip","name":"Maldives overwater villa vacation","description":"Plan your Maldives overwater villa vacation with Jeevan. Travel planning from the US: flights, stays, guides and activities, tailored to your dates.","image":"https://tryjeevan.com/img/maldives.jpg","url":"https://tryjeevan.com/us/experiences/live-over-the-water-maldives/","touristType":"Bucket list travellers from the US","itinerary":{"@type":"Place","name":"Maldives"},"provider":{"@id":"https://tryjeevan.com/#org"}}]}</script>
 <link rel="alternate" hreflang="en-gb" href="https://tryjeevan.com/experiences/live-over-the-water-maldives/">
 <link rel="alternate" hreflang="en-us" href="https://tryjeevan.com/us/experiences/live-over-the-water-maldives/">
@@ -30,10 +30,13 @@
 
 <div class="ring" id="ring" aria-hidden="true"></div>
 
-<nav id="nav">
+<nav id="nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="/us/">Jeevan</a>
-    <div class="links">
+    <div class="links"><details class="legacy-menu" id="siteMenu"><summary>Menu</summary><div>
+ <a href="/us/destinations/">Destinations</a><a href="/us/experiences/">Experiences</a><a href="/us/compare/">Compare quotes</a>
+ <a href="/us/membership/">Membership</a><a href="/us/how-it-works/">How we work</a><a href="/us/faq/">Questions</a>
+ <a href="/">UK · GBP</a><a href="/us/">US · USD</a></div></details>
       <a href="/us/experiences/">Experiences</a>
       <a href="/us/membership/">Membership</a>
       <a href="/us/how-it-works/">How we work</a>
@@ -67,45 +70,7 @@
     </div>
   </section>
 </main>
-<main class="page" id="p-start">
-  <section class="inner">
-    <div class="wrap col" style="gap:40px;max-width:980px">
-      <div class="col" style="gap:10px">
-        <h2 class="shout">Tell us about you.</h2>
-        <p class="hand" style="transform:rotate(-1.5deg);transform-origin:left;margin:0">two minutes. fill the gaps. tap the underlined words to change them.</p>
-      </div>
-      <form id="applyForm" class="letter">
-        <span>I'm <input id="f-name" name="name" autocomplete="given-name" placeholder="your name" aria-label="Your name" required>.</span>
-        <span>I want to feel <button type="button" class="pick" id="f-feel" data-opts="alive|scared|calm|strong|lost">alive</button>.</span>
-        <span>I have <button type="button" class="pick" id="f-time" data-opts="a long weekend|a week|two weeks|a month">a week</button>, and I'd go <button type="button" class="pick" id="f-who" data-opts="alone|with a friend|with my partner|with whoever you find">alone</button>.</span>
-        <span>I've always wanted to <input class="long" id="f-wish" name="wish" autocomplete="off" placeholder="say it out loud" aria-label="Something you have always wanted to do">.</span>
-        <span>Text me on <input class="long" id="f-contact" name="contact" autocomplete="off" placeholder="phone or email" aria-label="Phone or email" required>.</span>
-        <span>I'm in for <button type="button" class="pick" id="f-plan" data-opts="Member|A taste|All in">Member</button>.</span>
-        <input id="f-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="send">
-          <button class="btn" type="submit">Begin</button>
-          <span class="hand">nothing to pay yet. three ideas in two days.</span>
-        </div>
-        <p class="soft fine" id="formNote">We use this only to plan your ideas and reply to you. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
-      </form>
-    </div>
-  </section>
-</main>
-<main class="page" id="p-received">
-  <section class="got">
-    <div class="wrap">
-      <p class="hand" style="font-size:2.4rem;transform:rotate(-3deg);transform-origin:left;margin:0">got it,</p>
-      <h2 class="huge" id="gotName">Thank you.</h2>
-      <p class="hand" style="font-size:2rem;margin:26px 0 0">we’ll be in touch by text or email.</p>
-      <div class="paybox" id="payBox" hidden>
-        <p class="hand" style="font-size:1.7rem;margin:34px 0 14px">one last step to start your membership.</p>
-        <a class="btn" id="payBtn" href="#" rel="noopener">Start for $149 a month</a>
-        <p style="font-size:.8rem;opacity:.65;margin-top:12px;max-width:none">Secure payment by Stripe. Cancel any time. Don't love your first three ideas? First month back.</p>
-      </div>
-      <div style="padding-top:44px"><a class="btn line light2" href="/us/how-it-works/">See how we work</a></div>
-    </div>
-  </section>
-</main>
+
 
 <!-- ============ MANIFESTO ============ -->
 
@@ -129,8 +94,8 @@
 <div class="mbar" id="mbar"><a class="btn block" href="/us/?idea=Live%20over%20the%20water%20%C2%B7%20Maldives#start">Plan a trip</a></div>
 
 
-<script src="/assets/jeevan-us-v2.js"></script>
-<script src="/assets/motion-v2.js"></script>
-<script src="/assets/wish-v2.js"></script>
+<script src="/assets/jeevan-us-v2.js?v=3"></script>
+<script src="/assets/motion-v2.js?v=3"></script>
+<script src="/assets/wish-v2.js?v=3"></script>
 </body>
 </html>

@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/trips.css">
+<link rel="stylesheet" href="/assets/trips.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryjeevan.com/#org","name":"Jeevan","url":"https://tryjeevan.com/","email":"hello@tryjeevan.com","areaServed":["GB","US"],"description":"Jeevan offers personal travel planning in the United Kingdom and United States. Start with a free trip idea or join for ongoing planning and booking."},{"@type":"WebSite","@id":"https://tryjeevan.com/#site","url":"https://tryjeevan.com/","name":"Jeevan","publisher":{"@id":"https://tryjeevan.com/#org"}},{"@type":"WebPage","@id":"https://tryjeevan.com/japan/#page","isPartOf":{"@id":"https://tryjeevan.com/#site"},"url":"https://tryjeevan.com/japan/","name":"Tailor-Made Japan Holidays | 14-Day Japan Itinerary | Jeevan","description":"Plan a luxury Japan holiday from the UK. Choose a 14-day route through Tokyo, Hakone and Kyoto, with an optional Osaka stay, private guides and time to explore.","inLanguage":"en-GB"},{"@type":"Service","name":"Tailor-made Japan holidays","provider":{"@id":"https://tryjeevan.com/#org"},"areaServed":"GB","url":"https://tryjeevan.com/japan/","description":"Plan a luxury Japan holiday from the UK. Choose a 14-day route through Tokyo, Hakone and Kyoto, with an optional Osaka stay, private guides and time to explore."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jeevan","item":"https://tryjeevan.com/"},{"@type":"ListItem","position":2,"name":"Japan","item":"https://tryjeevan.com/japan/"}]}]}</script>
-<script defer src="/assets/trips.js"></script>
+<script defer src="/assets/trips.js?v=2"></script>
 </head>
 <body data-view="japan">
 <a class="skip" href="#content">Skip to content</a>
@@ -83,6 +83,12 @@
 <label>Travellers<select name="party"><option>2 people</option><option>Solo</option><option>3 people</option><option>4 people</option><option>5+ people</option></select></label>
 <label>Total budget (GBP)<input name="budget" maxlength="48" placeholder="Optional, for everyone"></label></div>
 <label>One thing you’d love to keep<textarea name="wish" rows="3" maxlength="500" placeholder="The inn with the private bath, even if we skip a guided day."></textarea></label>
+<details class="brief-options"><summary>Departure, booking deadline and referral (optional)</summary>
+<div class="duo"><label>Where are you flying from?<input name="airport" maxlength="65" placeholder="City or airport"></label>
+<label>When do you need to decide?<input name="deadline" maxlength="65" placeholder="A date, or flexible"></label></div>
+<label>How did you hear about Jeevan?<select name="heard"><option value="">Choose if you like</option><option>Search engine</option><option>Friend or family</option><option>Wedding planner</option><option>Newsletter</option><option>Travel or photography group</option><option>Social media</option><option>Other</option></select></label>
+<label>Any other quotes or recommendations?<input name="reference" maxlength="115" placeholder="Optional company or publication name"></label>
+</details>
 <div class="duo"><label>First name<input name="first" required autocomplete="given-name" maxlength="70"></label>
 <label>Email or mobile<input name="reply" required maxlength="125" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>
 <label class="trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>

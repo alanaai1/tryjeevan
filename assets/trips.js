@@ -214,6 +214,9 @@
     const data = {
       name, contact, plan:us ? 'A taste (US)' : 'A taste', time:val('dates') || 'Flexible', who:val('party'),
       feel:'', wish:[place, selection, val('wish'), val('budget') && 'Party budget (' + currency + '): ' + val('budget'),
+        val('airport') && 'From ' + val('airport'), val('deadline') && 'Decision by ' + val('deadline'),
+        val('heard') && 'Source reported by customer: ' + val('heard'),
+        val('reference') && 'Comparison or referral: ' + val('reference'),
         'Free idea via ' + view].filter(Boolean).join(' | ')
     };
     const body = new URLSearchParams();
@@ -229,7 +232,7 @@
       await fetch(sheet.url, {method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',body,signal:controller.signal});
       mail.hidden = false;
       button.textContent = 'Request submitted';
-      note('Submitted for delivery. We can’t verify receipt here. Your details are still here for you to check. Nothing has been booked or charged.');
+      note('Request sent for delivery. We can’t verify receipt here. If you don’t hear back, email us your request. Nothing has been booked or charged.');
     } catch {
       button.disabled = false;
       mail.hidden = false;

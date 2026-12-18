@@ -819,3 +819,25 @@ section.tight{padding:70px 0}
 .travel-guide .guide-list a{text-underline-offset:4px}
 .travel-guide .guide-action{margin-top:20px}
 @media(max-width:620px){.travel-guide .guide-list{grid-template-columns:1fr}.travel-guide{margin-bottom:24px}}
+
+.legacy-menu{display:none}
+[hidden]{display:none!important}
+#planNote,#delivery,.deliveryNote,#fallback,#formError{font:400 1rem/1.55 "DM Sans",sans-serif;letter-spacing:normal}
+#formError:not(:empty){color:#982b1e;margin-top:1rem}
+#delivery,.deliveryNote{margin-top:1.3rem}
+#delivery{font-size:1.25rem}
+.full-trip{margin:1.4rem 0}
+@media(max-width:1030px){
+ nav .links{gap:14px}
+ #nav .links>a:not(.cta){display:none}
+ .legacy-menu{display:block;order:3}
+ .legacy-menu summary{cursor:pointer;padding:12px 0;font:600 .9rem "DM Sans",sans-serif;list-style:none}
+ .legacy-menu summary::-webkit-details-marker{display:none}
+ .legacy-menu>div{position:absolute;inset:100% 0 auto;background:#faf7ef;color:#14362e;padding:12px 5%;max-height:72vh;overflow:auto;box-shadow:0 8px 18px #142f2920}
+ #nav .legacy-menu a{display:block;padding:12px 0;border-top:1px solid #c8cabb;font:500 1rem "DM Sans",sans-serif;text-transform:none;letter-spacing:0}
+ #nav:has(.legacy-menu[open]){transform:none}
+}
+@media(max-width:620px){
+ #nav .links>a.cta{display:none}
+ #nav .wrap{gap:10px}
+}

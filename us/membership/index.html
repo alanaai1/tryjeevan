@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Travel Concierge Membership | $149/month | Jeevan US</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryjeevan.com/#org","name":"Jeevan","alternateName":["Try Jeevan","Jeevan travel"],"url":"https://tryjeevan.com/","email":"hello@tryjeevan.com","description":"Jeevan offers personal travel planning in the United Kingdom and United States. Start with a free trip idea or join for ongoing planning and booking.","areaServed":["GB","US"]},{"@type":"WebSite","@id":"https://tryjeevan.com/#site","url":"https://tryjeevan.com/","name":"Jeevan","publisher":{"@id":"https://tryjeevan.com/#org"}},{"@type":"Service","name":"Jeevan membership","serviceType":"Trip planning and booking membership","provider":{"@id":"https://tryjeevan.com/#org"},"areaServed":"US","description":"Jeevan (tryjeevan.com) is a travel membership for the US. For $149 a month a team plans and books your trips and experiences around who you are: flights, hotels, restaurants, activities.","offers":[{"@type":"Offer","name":"A taste","price":"0","priceCurrency":"USD","description":"Trip ideas made for you, by text.","url":"https://tryjeevan.com/us/membership/"},{"@type":"Offer","name":"Member","price":"149","priceCurrency":"USD","description":"Per month. Every trip planned and booked around you.","url":"https://tryjeevan.com/us/membership/"},{"@type":"Offer","name":"All in","price":"1490","priceCurrency":"USD","description":"Per month. Your own planner.","url":"https://tryjeevan.com/us/membership/"}],"@id":"https://tryjeevan.com/us/membership/#service","url":"https://tryjeevan.com/us/membership/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryjeevan.com/#org","name":"Jeevan","alternateName":["Try Jeevan","Jeevan travel"],"url":"https://tryjeevan.com/","email":"hello@tryjeevan.com","description":"Jeevan offers personal travel planning in the United Kingdom and United States. Start with a free trip idea or join for ongoing planning and booking.","areaServed":["GB","US"]},{"@type":"WebSite","@id":"https://tryjeevan.com/#site","url":"https://tryjeevan.com/","name":"Jeevan","publisher":{"@id":"https://tryjeevan.com/#org"}},{"@type":"Service","name":"Jeevan membership","serviceType":"Trip planning and booking membership","provider":{"@id":"https://tryjeevan.com/#org"},"areaServed":"US","description":"Jeevan (tryjeevan.com) is a travel membership for the US. For $149 a month a team plans and books your trips and experiences around who you are: flights, hotels, restaurants, activities.","offers":[{"@type":"Offer","name":"A taste","price":"0","priceCurrency":"USD","description":"One free idea by text or email.","url":"https://tryjeevan.com/us/membership/"},{"@type":"Offer","name":"Member","price":"149","priceCurrency":"USD","description":"Per month. Every trip planned and booked around you.","url":"https://tryjeevan.com/us/membership/"},{"@type":"Offer","name":"All in","price":"1490","priceCurrency":"USD","description":"Per month. Your own planner.","url":"https://tryjeevan.com/us/membership/"}],"@id":"https://tryjeevan.com/us/membership/#service","url":"https://tryjeevan.com/us/membership/"}]}</script>
 <meta name="description" content="A personal travel planning subscription for the US. Start with free ideas or join for $149/month: trips, bookings and help while away. Trip costs separate.">
 <link rel="canonical" href="https://tryjeevan.com/us/membership/">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/jeevan-v2.css">
+<link rel="stylesheet" href="/assets/jeevan-v2.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryjeevan.com/us/"},{"@type":"ListItem","position":2,"name":"Trip planner subscription, $149 a month","item":"https://tryjeevan.com/us/membership/"}]}]}</script>
 <link rel="alternate" hreflang="en-gb" href="https://tryjeevan.com/membership/">
 <link rel="alternate" hreflang="en-us" href="https://tryjeevan.com/us/membership/">
@@ -30,10 +30,13 @@
 
 <div class="ring" id="ring" aria-hidden="true"></div>
 
-<nav id="nav">
+<nav id="nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="/us/">Jeevan</a>
-    <div class="links">
+    <div class="links"><details class="legacy-menu" id="siteMenu"><summary>Menu</summary><div>
+ <a href="/us/destinations/">Destinations</a><a href="/us/experiences/">Experiences</a><a href="/us/compare/">Compare quotes</a>
+ <a href="/us/membership/">Membership</a><a href="/us/how-it-works/">How we work</a><a href="/us/faq/">Questions</a>
+ <a href="/">UK · GBP</a><a href="/us/">US · USD</a></div></details>
       <a href="/us/experiences/">Experiences</a>
       <a href="/us/membership/">Membership</a>
       <a href="/us/how-it-works/">How we work</a>
@@ -69,8 +72,8 @@
           <h3>A taste</h3>
           <p class="amt"><b>$0</b><span>free</span></p>
           <p class="hand">see how we think</p>
-          <ul><li>Tell us about you</li><li>Ideas made for you, by text</li><li>No card. No catch.</li></ul>
-          <a class="btn line" href="#start" data-plan="A taste">Get ideas free</a>
+          <ul><li>Tell us about you</li><li>One free idea by text or email</li><li>No card. No catch.</li></ul>
+          <a class="btn line" href="#start" data-plan="A taste">Get a free idea</a>
           <small>want it planned, booked and looked after? that's Member.</small>
         </div>
         <div class="tier main">
@@ -102,18 +105,18 @@
         <p class="hand" style="transform:rotate(-1.5deg);transform-origin:left;margin:0">two minutes. fill the gaps. tap the underlined words to change them.</p>
       </div>
       <form id="applyForm" class="letter">
-        <span>I'm <input id="f-name" name="name" autocomplete="given-name" placeholder="your name" aria-label="Your name" required>.</span>
+        <span>I'm <input id="f-name" maxlength="70" name="name" autocomplete="given-name" placeholder="your name" aria-label="Your name" required>.</span>
         <span>I want to feel <button type="button" class="pick" id="f-feel" data-opts="alive|scared|calm|strong|lost">alive</button>.</span>
         <span>I have <button type="button" class="pick" id="f-time" data-opts="a long weekend|a week|two weeks|a month">a week</button>, and I'd go <button type="button" class="pick" id="f-who" data-opts="alone|with a friend|with my partner|with whoever you find">alone</button>.</span>
-        <span>I've always wanted to <input class="long" id="f-wish" name="wish" autocomplete="off" placeholder="say it out loud" aria-label="Something you have always wanted to do">.</span>
-        <span>Text me on <input class="long" id="f-contact" name="contact" autocomplete="off" placeholder="phone or email" aria-label="Phone or email" required>.</span>
-        <span>I'm in for <button type="button" class="pick" id="f-plan" data-opts="Member|A taste|All in">Member</button>.</span>
+        <span>I've always wanted to <input class="long" id="f-wish" maxlength="450" name="wish" autocomplete="off" placeholder="say it out loud" aria-label="Something you have always wanted to do">.</span>
+        <span>Reach me at <input class="long" id="f-contact" maxlength="125" name="contact" autocomplete="off" placeholder="phone or email" aria-label="Phone or email" required>.</span>
+        <span>I'm in for <button type="button" class="pick" id="f-plan" data-opts="A taste|Member|All in">A taste</button>.</span>
         <input id="f-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="send">
           <button class="btn" type="submit">Begin</button>
-          <span class="hand">nothing to pay yet. three ideas in two days.</span>
+          <span id="planNote" aria-live="polite">One free idea. No payment required.</span>
         </div>
-        <p class="soft fine" id="formNote">We use this only to plan your ideas and reply to you. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+        <p class="fine" id="formError" role="alert"></p><a hidden id="fallback">Email my request</a><p class="soft fine" id="formNote">We use this only to plan your ideas and reply to you. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
       </form>
     </div>
   </section>
@@ -121,15 +124,15 @@
 <main class="page" id="p-received">
   <section class="got">
     <div class="wrap">
-      <p class="hand" style="font-size:2.4rem;transform:rotate(-3deg);transform-origin:left;margin:0">got it,</p>
+      <p class="hand" style="font-size:2.4rem;transform:rotate(-3deg);transform-origin:left;margin:0">Request submitted for delivery</p>
       <h2 class="huge" id="gotName">Thank you.</h2>
-      <p class="hand" style="font-size:2rem;margin:26px 0 0">we’ll be in touch by text or email.</p>
+      <p id="delivery"></p><p class="deliveryNote">We can’t verify receipt here. If you don’t hear back, <a id="mailCopy">email us your request</a>. Nothing has been booked or charged.</p>
       <div class="paybox" id="payBox" hidden>
-        <p class="hand" style="font-size:1.7rem;margin:34px 0 14px">one last step to start your membership.</p>
-        <a class="btn" id="payBtn" href="#" rel="noopener">Start for $149 a month</a>
+        <p class="hand" style="font-size:1.7rem;margin:34px 0 14px">Secure monthly subscription</p>
+        <a class="btn" id="payBtn" rel="noopener">Start for $149 a month</a>
         <p style="font-size:.8rem;opacity:.65;margin-top:12px;max-width:none">Secure payment by Stripe. Cancel any time. Don't love your first three ideas? First month back.</p>
       </div>
-      <div style="padding-top:44px"><a class="btn line light2" href="/us/how-it-works/">See how we work</a></div>
+      <div style="padding-top:44px"><a id="editBrief" class="btn line light2" href="#start">Review answers</a> <a class="btn line light2" href="/us/how-it-works/">See how we work</a></div>
     </div>
   </section>
 </main>
@@ -156,8 +159,8 @@
 <div class="mbar" id="mbar"><a class="btn block" href="/us/#start">Plan a trip</a></div>
 
 
-<script src="/assets/jeevan-us-v2.js"></script>
-<script src="/assets/motion-v2.js"></script>
-<script src="/assets/wish-v2.js"></script>
+<script src="/assets/jeevan-us-v2.js?v=3"></script>
+<script src="/assets/motion-v2.js?v=3"></script>
+<script src="/assets/wish-v2.js?v=3"></script>
 </body>
 </html>

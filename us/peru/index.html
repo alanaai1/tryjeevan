@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/trips.css">
+<link rel="stylesheet" href="/assets/trips.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryjeevan.com/#org","name":"Jeevan","url":"https://tryjeevan.com/","email":"hello@tryjeevan.com","areaServed":["GB","US"],"description":"Jeevan offers personal travel planning in the United Kingdom and United States. Start with a free trip idea or join for ongoing planning and booking."},{"@type":"WebSite","@id":"https://tryjeevan.com/#site","url":"https://tryjeevan.com/","name":"Jeevan","publisher":{"@id":"https://tryjeevan.com/#org"}},{"@type":"WebPage","@id":"https://tryjeevan.com/us/peru/#page","isPartOf":{"@id":"https://tryjeevan.com/#site"},"url":"https://tryjeevan.com/us/peru/","name":"Custom Peru Tours | 10-Day Itinerary | Jeevan US","description":"Explore a 10-day Peru itinerary from the US. Lima · Ollantaytambo · Machu Picchu Pueblo · Cusco. Pick a priority and check what to include in your quote.","inLanguage":"en-US"},{"@type":"Service","name":"Custom Peru Tours","provider":{"@id":"https://tryjeevan.com/#org"},"areaServed":"US","url":"https://tryjeevan.com/us/peru/","description":"Explore a 10-day Peru itinerary from the US. Lima · Ollantaytambo · Machu Picchu Pueblo · Cusco. Pick a priority and check what to include in your quote."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Jeevan","item":"https://tryjeevan.com/us/"},{"@type":"ListItem","position":2,"name":"Peru","item":"https://tryjeevan.com/us/peru/"}]},{"@type":"TouristTrip","name":"Custom Peru Tours | 10-Day Itinerary","description":"Start beside the Pacific with a plate of ceviche. By the time the train follows the Urubamba River into the cloud forest, you’ll have traced Inca waterways through a living town and seen how a whole mountainside became a staircase of fields.","url":"https://tryjeevan.com/us/peru/","itinerary":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Place","name":"Lima"}},{"@type":"ListItem","position":2,"item":{"@type":"Place","name":"Ollantaytambo"}},{"@type":"ListItem","position":3,"item":{"@type":"Place","name":"Machu Picchu Pueblo"}},{"@type":"ListItem","position":4,"item":{"@type":"Place","name":"Cusco"}}]}}]}</script>
-<script defer src="/assets/trips.js"></script>
+<script defer src="/assets/trips.js?v=2"></script>
 </head>
 <body data-view="peru">
 <a class="skip" href="#content">Skip to content</a>
@@ -68,6 +68,12 @@
 <label>Travelers<select name="party"><option>2 people</option><option>Solo</option><option>3 people</option><option>4 people</option><option>5+ people</option></select></label>
 <label>Total budget (USD)<input name="budget" maxlength="48" placeholder="Optional, for everyone"></label></div>
 <label>One thing you’d love to keep<textarea name="wish" rows="3" maxlength="500" placeholder="A birthday dinner by the sea. And at least one day with no plans."></textarea></label>
+<details class="brief-options"><summary>Departure, booking deadline and referral (optional)</summary>
+<div class="duo"><label>Which airport works best?<input name="airport" maxlength="65" placeholder="City or airport"></label>
+<label>When do you need to decide?<input name="deadline" maxlength="65" placeholder="A date, or flexible"></label></div>
+<label>How did you hear about Jeevan?<select name="heard"><option value="">Choose if you like</option><option>Search engine</option><option>Friend or family</option><option>Wedding planner</option><option>Newsletter</option><option>Travel or photography group</option><option>Social media</option><option>Other</option></select></label>
+<label>Any other quotes or recommendations?<input name="reference" maxlength="115" placeholder="Optional company or publication name"></label>
+</details>
 <div class="duo"><label>First name<input name="first" required autocomplete="given-name" maxlength="70"></label>
 <label>Email or cell phone<input name="reply" required maxlength="125" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>
 <label class="trap" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
