@@ -64,6 +64,51 @@
     });
   }
 })();
+// A public link identifies a creative, never an individual visitor. No browser storage.
+(() => {
+  'use strict';
+  const here=location.pathname;
+  const onHub=/^\/go\/(uk\/)?$/.test(here);
+  const m=here.match(/^\/go\/(?:uk\/)?(japan|kenya|vietnam|costa-rica|canada|thailand)\/$/);
+  const page=onHub?'hub':m?m[1]:'other';
+  const params=new URLSearchParams(location.search);
+  const isCheck=params.get('check')==='1';
+  const off=isCheck||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+  const channel={instagram:'ig',tiktok:'tt'}[params.get('utm_source')];
+  const code=params.get('via')||(channel?channel+'-'+params.get('utm_content'):'');
+  const via=!off&&/^(ig|tt)-(bio|snow|baths|herd|photos|baby|dog|boats|canoe|sunset)$/.test(code)?code:'';
+  if(!via&&!onHub&&!m)return;
+  const head=document.querySelector('.jv-head');
+  const uk=head?.dataset.shared==='true'?params.get('market')==='uk':head?.dataset.market==='uk'||(!head&&document.documentElement.lang==='en-GB');
+  const tag=via?'/go/'+(uk?'uk/':'')+via.replace('-','/')+'/':here;
+  const once=new Set();
+  const count=action=>{
+    if(off||once.has(action)||location.hostname!=='tryjeevan.com'||typeof fetch!=='function')return;
+    once.add(action);
+    try{
+      fetch('/api/moments/count',{method:'POST',body:JSON.stringify([uk?'uk':'us',via||'plain',page,action]),credentials:'omit',
+        headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,mode:'same-origin',redirect:'error'}).catch(()=>{});
+    }catch{}
+  };
+  if(via||isCheck){
+    for(const a of document.querySelectorAll('a[href^="/"]')){
+      const dest=new URL(a.href);
+      if(dest.origin!==location.origin||!dest.pathname.endsWith('/')||/^\/(api|privacy|terms)\//.test(dest.pathname))continue;
+      if(via)dest.searchParams.set('via',via);
+      if(isCheck)dest.searchParams.set('check','1');
+      a.href=dest.href;
+    }
+  }
+  // Keep the customer's own referral answer separate from a link someone could have forwarded.
+  window.JeevanRoute={tag,count,via};
+  const brief=document.querySelector('form#brief');
+  if(brief)brief.addEventListener('input',e=>{if(e.isTrusted&&e.target.name!=='website')count('start')});
+  if(page!=='other'){
+    const seen=()=>{if(document.visibilityState==='visible'&&!document.prerendering)count('view')};
+    seen();document.addEventListener('visibilitychange',seen);
+  }
+})();
+
 // Private Jeevan chat. Only the secure, server-issued cookie can reopen a conversation.
 (() => {
   'use strict';
@@ -105,10 +150,11 @@
     return serial(async()=>{
       if (!session) await api('start');
       let result;
-      try { result = await api('send',{market,page,...event}); }
+      try { result = await api('send',{market,page:window.JeevanRoute?.tag||page,...event}); }
       catch (e) { session=false; throw e; }
       if (!result.saved || !/^JV-[A-F0-9]{12}$/.test(result.ref)) throw Error('unconfirmed');
       session=true;remember(true);
+      if(event.kind==='brief'||event.kind==='chat')window.JeevanRoute?.count(event.kind);
       return result;
     });
   }
@@ -254,6 +300,7 @@
   }
   function open() {
     if (!box.open) box.showModal();
+    window.JeevanRoute?.count('open');
     ask.classList.remove('unread');ask.setAttribute('aria-label','Ask Jeevan');
     if (!tips.isConnected) document.head.append(tips);
     if (ref) bottom();

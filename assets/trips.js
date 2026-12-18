@@ -21,14 +21,14 @@
   let pending = false;
   const view = document.body.dataset.view;
   const menu = document.querySelector('.menu');
-  menu.addEventListener('keydown', event => {
+  menu?.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       menu.open = false;
       menu.querySelector('summary').focus();
     }
   });
   document.addEventListener('click', event => {
-    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    if (menu && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
   });
   // Keep existing links into the previous hash-based navigation working.
   const base = us ? '/us/' : '/';
@@ -123,7 +123,7 @@
     finder.hidden = false;
     rank(false);
   }
-  if (!['home','destinations','japan','compare'].includes(view)) {
+  if (!['home','destinations','japan','compare','moment'].includes(view)) {
     const chooser = document.querySelector('.chooser');
     const options = Array.from(chooser.querySelectorAll('input'));
     const ideas = Array.from(document.querySelectorAll('.idea'));
@@ -266,11 +266,11 @@
     const data = {
       name, contact, plan:us ? 'A taste (US)' : 'A taste', time:val('dates') || 'Flexible', who:val('party'),
       place, budget:val('budget'), deadline:val('deadline'), airport:val('airport'),
-      feel:'', wish:[place, selection, guide?.checked && 'Guide: ' + guide.closest('label').querySelector('span').textContent, val('wish'), val('budget') && 'Party budget (' + currency + '): ' + val('budget'),
+      feel:'', wish:[place, form.dataset.moment, selection, guide?.checked && 'Guide: ' + guide.closest('label').querySelector('span').textContent, val('wish'), val('budget') && 'Party budget (' + currency + '): ' + val('budget'),
         val('airport') && 'From ' + val('airport'), val('deadline') && 'Decision by ' + val('deadline'),
         val('heard') && 'Source reported by customer: ' + val('heard'),
         val('reference') && 'Comparison or referral: ' + val('reference'),
-        'Free idea via ' + view].filter(Boolean).join(' | ')
+        'Free idea via ' + view, window.JeevanRoute?.via && 'Shared link: ' + window.JeevanRoute.via].filter(Boolean).join(' | ')
     };
     const submitted = revision;
     pending = true;
