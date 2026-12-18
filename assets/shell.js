@@ -32,6 +32,7 @@
   const market = new URLSearchParams(location.search).get('market');
   const uk = shared ? market === 'uk' : header.dataset.market === 'uk';
   if (shared && uk) {
+    document.querySelectorAll('a[data-pick]').forEach(a => { a.textContent = 'Pick a holiday for me'; });
     document.querySelectorAll('a[data-local]').forEach(a => {
       a.setAttribute('href', a.getAttribute('href').replace(/^\/us\//, '/'));
     });
@@ -43,7 +44,7 @@
     });
   }
   if (uk) {
-    for (const a of document.querySelectorAll('a[href^="/guides/"],a[href^="/terms/"],a[href^="/privacy/"]')) {
+    for (const a of document.querySelectorAll('a[href^="/guides/"],a[href^="/inspiration/"],a[href^="/terms/"],a[href^="/privacy/"]')) {
       if (a.hasAttribute('data-edition')) continue;
       const url = new URL(a.href);
       url.searchParams.set('market','uk');
