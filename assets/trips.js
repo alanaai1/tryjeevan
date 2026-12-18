@@ -7,6 +7,18 @@
   const money = new Intl.NumberFormat(us ? 'en-US' : 'en-GB', {style:'currency', currency});
   const form = el('brief');
   const fields = form.elements;
+  const status = el('response');
+  const button = form.querySelector('button[type=submit]');
+  const mail = el('mail');
+  const chat = document.createElement('button');
+  chat.type = 'button';
+  chat.className = 'arrow';
+  chat.textContent = 'Continue in chat';
+  chat.hidden = true;
+  chat.addEventListener('click', () => window.JeevanDesk.open());
+  status.after(chat);
+  let revision = 0;
+  let pending = false;
   const view = document.body.dataset.view;
   const menu = document.querySelector('.menu');
   menu.addEventListener('keydown', event => {
@@ -234,10 +246,9 @@
     });
   }
 
-  // Same A taste Google Form and regional plan convention as the membership pages.
-  const sheet = {"url": "https://docs.google.com/forms/d/e/1FAIpQLSfYg2KRhZKLrRndNoDxlwcCVD7AHPvt6hu9T3rZGKIL33V1Gg/formResponse", "fields": {"name": "entry.1282483086", "contact": "entry.66497721", "plan": "entry.2066754497", "feel": "entry.509969792", "time": "entry.1983410711", "who": "entry.1228722664", "wish": "entry.681106568"}};
-  const status = el('response');
-  const button = form.querySelector('button[type=submit]');
+  fields.reply.placeholder = 'Email preferred';
+  fields.reply.autocomplete = 'email';
+  form.querySelector('.fine')?.prepend('With a phone number, check chat in this browser for your reply. ');
   function note(message, error) {
     status.textContent = message;
     status.classList.toggle('error', !!error);
@@ -245,50 +256,63 @@
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (fields.website.value || button.disabled) return;
+    if (fields.website.value || pending || button.hidden) return;
     const val = key => fields[key].value.trim();
     const name = val('first'), contact = val('reply'), place = val('place');
     if (!name || !place) return note('Add a first name and a destination or idea.',true);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) && !(/^\+?[\d\s().-]+$/.test(contact) && /^\d{9,15}$/.test(contact.replace(/\D/g,'')))) {
+    if (!/^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(contact) && !(/^\+?[\d\s().-]+$/.test(contact) && /^\d{9,15}$/.test(contact.replace(/\D/g,'')))) {
       return note('Check the email address or phone number so we can reply.',true);
     }
     const data = {
       name, contact, plan:us ? 'A taste (US)' : 'A taste', time:val('dates') || 'Flexible', who:val('party'),
+      place, budget:val('budget'), deadline:val('deadline'), airport:val('airport'),
       feel:'', wish:[place, selection, guide?.checked && 'Guide: ' + guide.closest('label').querySelector('span').textContent, val('wish'), val('budget') && 'Party budget (' + currency + '): ' + val('budget'),
         val('airport') && 'From ' + val('airport'), val('deadline') && 'Decision by ' + val('deadline'),
         val('heard') && 'Source reported by customer: ' + val('heard'),
         val('reference') && 'Comparison or referral: ' + val('reference'),
         'Free idea via ' + view].filter(Boolean).join(' | ')
     };
-    const body = new URLSearchParams();
-    for (const [key,id] of Object.entries(sheet.fields)) body.append(id,data[key] || '');
+    const submitted = revision;
+    pending = true;
+    chat.hidden = true;
     button.disabled = true;
-    const mail = el('mail');
-    const content = [data.wish, data.time, data.who, data.name, data.contact].join('\n');
-    mail.href = 'mailto:hello@tryjeevan.com?subject=Free%20trip%20idea&body=' + encodeURIComponent(content);
-    status.textContent = 'Sending your request…';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    mail.hidden = true;
+    mail.removeAttribute('href');
+    status.classList.remove('error');
+    status.textContent = 'Saving your request…';
     try {
-      await fetch(sheet.url, {method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',body,signal:controller.signal});
-      mail.hidden = false;
-      button.textContent = 'Request submitted';
-      note('Request sent for delivery. We can’t verify receipt here. If you don’t hear back, email us your request. Nothing has been booked or charged.');
+      const receipt = await window.JeevanDesk.submit(data);
+      if (!/^JV-[A-Z0-9-]{4,32}$/.test(receipt?.ref)) throw new Error('Missing reference');
+      const saved = 'Request saved · ' + receipt.ref + '. ';
+      chat.hidden = false;
+      if (submitted !== revision) {
+        note(saved + 'Your latest edits haven’t been sent. Send them now or add a note in chat.');
+        return;
+      }
+      button.hidden = true;
+      note(saved + (contact.includes('@')
+        ? 'We’ll email your free trip idea. You can add details in chat.'
+        : 'Check chat in this browser for your free idea. You can add an email address in chat too.'));
     } catch {
-      button.disabled = false;
+      const content = [data.plan, data.wish, data.time, data.who, data.name, data.contact].join('\n');
+      mail.href = 'mailto:hello@tryjeevan.com?subject=Free%20trip%20idea' +
+        (submitted === revision ? '&body=' + encodeURIComponent(content) : '');
       mail.hidden = false;
-      note('We couldn’t confirm delivery. Your details are still here. Try again or email hello@tryjeevan.com.',true);
+      note('We couldn’t confirm receipt. Your answers are still here. Try again or email hello@tryjeevan.com.',true);
     } finally {
-      clearTimeout(timeout);
+      pending = false;
+      button.disabled = false;
     }
   });
   function edited() {
-    if (el('mail').hidden) return;
-    el('mail').hidden = true;
-    el('mail').href = 'mailto:hello@tryjeevan.com';
-    button.disabled = false;
-    button.textContent = 'Get my free idea';
+    revision++;
+    if (pending) return;
+    mail.hidden = true;
+    mail.removeAttribute('href');
+    chat.hidden = true;
+    button.hidden = false;
     status.textContent = '';
+    status.classList.remove('error');
   }
   form.addEventListener('input', edited);
   if (view === 'japan') document.querySelector('.chooser').addEventListener('change',edited);

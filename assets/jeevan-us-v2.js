@@ -18,14 +18,14 @@ const OVER=['membership','manifesto'];
 let cur='home';
 function navState(){$('nav').classList.toggle('solid',!OVER.includes(cur)||window.scrollY>60);}
 function route(){
-  let h=location.hash.replace('#','');if(h!==OWN&&MOVED[h]){location.replace(MOVED[h]);return;}if(h==='start' && !sheetForm){location.replace(MOVED.home+'#start');return;}
-  if(h==='received' && (!sheetForm || !st.brief))h=OWN;
+  let h=location.hash.replace('#','');if(h!==OWN&&MOVED[h]){location.replace(MOVED[h]);return;}if(h==='start' && !applyForm){location.replace(MOVED.home+'#start');return;}
+  if(h==='received' && (!applyForm || !st.brief))h=OWN;
   if(!PAGES.includes(h))h=OWN;
   if(h!=='received')st.brief=null;
   cur=h;
   PAGES.forEach(p=>$('p-'+p)?.classList.toggle('on',p===h));
   $('mbar').classList.toggle('off',['start','received','privacy','terms','faq'].includes(h));
-  if(sheetForm)prepareReceipt(h==='received'?st.brief:null);
+  if(applyForm)prepareReceipt(h==='received'?st.brief:null);
   window.scrollTo(0,0);navState();
 }
 window.addEventListener('hashchange',route);
@@ -35,18 +35,22 @@ window.addEventListener('scroll',navState,{passive:true});
 /* about you */
 document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.opts.split('|');b.textContent=o[(o.indexOf(b.textContent)+1)%o.length];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}));
 const PAY={"Member": "https://buy.stripe.com/8x28wRalG2Kj0mqfQT7bW01", "All in": ""};
-const SHEET={"url": "https://docs.google.com/forms/d/e/1FAIpQLSfYg2KRhZKLrRndNoDxlwcCVD7AHPvt6hu9T3rZGKIL33V1Gg/formResponse", "fields": {"name": "entry.1282483086", "contact": "entry.66497721", "plan": "entry.2066754497", "feel": "entry.509969792", "time": "entry.1983410711", "who": "entry.1228722664", "wish": "entry.681106568"}};
 // Keep the choice explicit. A cold link must never create a checkout.
 const freePlan = 'A taste';
-const sheetForm = $('applyForm');
+const applyForm = $('applyForm');
+let formRevision = 0;
 const prices = document.documentElement.lang==='en-US' ? ['$149','$1,490'] : ['£95','£950'];
 const planNotes = {
-  'A taste':'One idea by email or text. Free, with no card required.',
+  'A taste':'One free idea by email or in chat. No card required.',
   'Member':prices[0]+' a month. Three ideas within two days of joining and sharing your preferences. Travel costs extra.',
   'All in':prices[1]+' a month. Ask about a dedicated planner. Starts only by written agreement.'
 };
+function planAction(plan) {
+  return plan === freePlan ? 'Request my free idea' : plan === 'Member' ? 'Continue to membership' : 'Ask about All in';
+}
 function choosePlan(plan) {
-  if (!sheetForm) return;
+  if (!applyForm) return;
+  formRevision++;
   st.brief = null;
   const choice = Object.hasOwn(planNotes,plan) ? plan : freePlan;
   $('f-plan').textContent = choice;
@@ -54,8 +58,8 @@ function choosePlan(plan) {
   $('formError').textContent = '';
   $('fallback').hidden = true;
   $('fallback').removeAttribute('href');
-  sheetForm.querySelector('button[type=submit]').textContent =
-    choice === freePlan ? 'Request my free idea' : choice === 'Member' ? 'Continue to membership' : 'Ask about All in';
+  const btn = applyForm.querySelector('button[type=submit]');
+  if (!btn.disabled) btn.textContent = planAction(choice);
 }
 function prepareReceipt(data) {
   const paid = data && data.plan === 'Member' && !!PAY.Member;
@@ -63,56 +67,75 @@ function prepareReceipt(data) {
   $('payBtn').removeAttribute('href');
   if (paid) $('payBtn').href=PAY.Member;
   $('gotName').textContent = data ? 'Thank you, '+data.name+'.' : '';
-  $('delivery').textContent = data ? (data.plan===freePlan ? 'You asked for one free idea. No payment is needed.' :
-    paid ? 'You chose Member. Only complete the next step if you want to subscribe.' :
-    'You asked about All in. We’ll discuss the details before you decide.') : '';
-  if(data) $('mailCopy').href=mailLink(data); else $('mailCopy').removeAttribute('href');
+  $('delivery').textContent = data ? 'Request saved · '+data.ref+'. ' +
+    (data.plan===freePlan ? 'You asked for one free idea. No payment is needed.' :
+     paid ? 'Your request is in. To start a membership, complete checkout below.' :
+     'You asked about All in. We’ll agree the details in writing before anything starts.') : '';
+  $('p-received').querySelector('.deliveryNote').textContent = !data ? '' :
+    data.contact.includes('@') ? 'We’ll reply by email. You can add details in chat.' :
+    'Check chat in this browser for your reply. You can add an email address in chat too.';
+  if (data) {
+    $('gotName').tabIndex = -1;
+    $('gotName').focus({preventScroll:true});
+  }
 }
 function mailLink(d){
   const body=[d.plan,d.name,d.contact,d.wish,d.time,d.who,d.feel].join('\n');
   return 'mailto:hello@tryjeevan.com?subject='+encodeURIComponent('Jeevan — '+d.plan)+'&body='+encodeURIComponent(body);
 }
-if(sheetForm){
+if(applyForm){
+  $('f-contact').placeholder='email preferred';
+  $('f-contact').autocomplete='email';
+  $('f-contact').setAttribute('aria-label','Email or phone number');
+  $('formNote').prepend('With a phone number, check this chat for your reply. Leave out passport, health and payment details. ');
+  $('p-received').querySelector('.got .hand').textContent = 'We have your request';
+  const chat = document.createElement('button');
+  chat.type='button';
+  chat.className='btn line light2';
+  chat.textContent='Continue in chat';
+  chat.addEventListener('click',()=>window.JeevanDesk.open());
+  $('editBrief').before(chat,' ');
   choosePlan(freePlan);
   document.querySelectorAll('a[href="#start"]').forEach(a=>a.addEventListener('click',()=>{
     if(a.id!=='editBrief') choosePlan(a.dataset.plan || freePlan);
   }));
-  $('f-plan').addEventListener('click',()=>choosePlan($('f-plan').textContent));
-  sheetForm.addEventListener('input',()=>choosePlan($('f-plan').textContent));
-  sheetForm.addEventListener('submit', async e=>{
+  applyForm.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>choosePlan($('f-plan').textContent)));
+  applyForm.addEventListener('input',()=>choosePlan($('f-plan').textContent));
+  applyForm.addEventListener('submit', async e=>{
     e.preventDefault();
-    const btn=sheetForm.querySelector('button[type=submit]');
+    const btn=applyForm.querySelector('button[type=submit]');
     if(btn.disabled || $('f-hp').value)return;
     const d={name:$('f-name').value.trim(),feel:$('f-feel').textContent,time:$('f-time').textContent,who:$('f-who').textContent,wish:$('f-wish').value.trim(),contact:$('f-contact').value.trim(),plan:$('f-plan').textContent};
     const err = msg => {$('formError').textContent=msg;};
     if(!d.name)return err('Please add a first name.');
-    if(!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact) || (/^\+?[\d\s().-]+$/.test(d.contact) && /^\d{9,15}$/.test(d.contact.replace(/\D/g,'')))))return err('Please check your email address or phone number.');
+    if(!(/^[^\s@<>,;:"\\]+@[^\s@<>,;:"\\]+\.[^\s@<>,;:"\\]+$/.test(d.contact) || (/^\+?[\d\s().-]+$/.test(d.contact) && /^\d{9,15}$/.test(d.contact.replace(/\D/g,'')))))return err('Please check your email address or phone number.');
     if(!Object.hasOwn(planNotes,d.plan))return err('Please choose a plan.');
-    const body = new URLSearchParams();
-    for(const [key,id] of Object.entries(SHEET.fields)){
-      const usSuffix=key==='plan' && document.documentElement.lang==='en-US' ? ' (US)' : '';
-      body.append(id,(d[key]||'')+usSuffix);
-    }
+    const submitted = formRevision;
+    const plan = d.plan + (document.documentElement.lang==='en-US' ? ' (US)' : '');
     st.brief=null;
-    const controls=Array.from(sheetForm.querySelectorAll('input,button'));
-    const previous=btn.textContent;
-    controls.forEach(i=>i.disabled=true);btn.textContent='Sending…';err('');
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),15000);
+    const controls=Array.from(applyForm.querySelectorAll('input,button'));
+    controls.forEach(i=>i.disabled=true);
+    btn.textContent='Saving…';
+    err('');
+    $('fallback').hidden=true;
     try{
-      if(!SHEET.url)throw Error('Missing endpoint');
-      await fetch(SHEET.url,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',body,signal:controller.signal});
-      if(cur==='start'){
-        st.brief=d;
+      const receipt = await window.JeevanDesk.submit({...d,plan});
+      if(!/^JV-[A-Z0-9-]{4,32}$/.test(receipt?.ref)) throw new Error('Missing reference');
+      if(cur==='start' && location.hash==='#start' && submitted===formRevision){
+        st.brief={...d,ref:receipt.ref};
         location.hash='received';
+      } else if(submitted!==formRevision){
+        err('Your earlier request was saved · '+receipt.ref+'. Your latest choices haven’t been sent.');
       }
     } catch {
-      $('fallback').href=mailLink(d);
-      $('fallback').hidden=false;
-      err('Delivery could not be confirmed. Please try again or email this request.');
+      if(submitted===formRevision){
+        $('fallback').href=mailLink({...d,plan});
+        $('fallback').hidden=false;
+        err('We couldn’t confirm receipt. Your answers are still here. Try again or email your request.');
+      }
     } finally {
-      clearTimeout(timer);
-      controls.forEach(i=>i.disabled=false);btn.textContent=previous;
+      controls.forEach(i=>i.disabled=false);
+      btn.textContent=planAction($('f-plan').textContent);
     }
   });
 }
