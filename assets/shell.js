@@ -224,7 +224,7 @@
     return b;
   }
   // Let visitors customise a suggestion before anything is sent.
-  const destination=page.match(/^\/(?:us\/)?(canada|costa-rica|finland|italy|japan|kenya|peru|thailand|vietnam)\/$/);
+  const destination=page.match(/^\/(?:us\/)?(argentina|australia|canada|costa-rica|croatia|egypt|finland|greece|iceland|india|indonesia|italy|japan|kenya|morocco|new-zealand|peru|portugal|south-africa|south-korea|spain|sri-lanka|tanzania|thailand|vietnam)\/$/);
   const place=destination?.[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   for (const q of [place?'How would you spend a week in '+place+'?':'Help me choose a destination','How do I compare two quotes?','How much does planning cost?']) {
     const b=document.createElement('button');b.type='button';b.textContent=q;
@@ -269,8 +269,8 @@
       if(urgent) bubble(log,'note','','For urgent help, contact local emergency services or your travel provider directly. Don’t wait for chat.');
       if(thinking) bubble(log,'note','','Thinking…');
       else if(!urgent && last?.kind!=='contact') bubble(log,'note','','Saved for Dot. You can come back to this chat later on this browser.');
-    } else if(last?.instant && last.followup){
-      bubble(log,'note','','Flagged for Dot to review. You can come back to this chat later.');
+    } else if(last?.instant && last.followup && !/\bDot\b|flagged for review/i.test(last.body)){
+      bubble(log,'note','','Saved for Dot to review.');
     }
     if (ref) bottom();
     if (!box.open && last?.kind==='reply') {
