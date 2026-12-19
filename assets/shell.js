@@ -166,14 +166,15 @@
   const closeIcon=icon('M6 6l12 12M6 18 18 6',23);
   const mark=head?.querySelector('.jv-mark svg')?.cloneNode(true);
   const privacy='/privacy/'+(market==='uk'?'?market=uk':'');
+  const firstChatNote='We use AI to help answer your questions. No email needed.';
   root.innerHTML=`<link rel="stylesheet" href="/assets/desk.css?v=1">
     <button id="ask" type="button" aria-label="Ask Jeevan" aria-haspopup="dialog">${speech}<span>Ask Jeevan</span></button>
     <dialog aria-labelledby="headline">
-      <header><div><h2 id="headline">Ask Jeevan</h2><p>Dot · AI travel assistant</p></div>
+      <header><div><h2 id="headline">Ask Jeevan</h2><p>Travel desk</p></div>
         <button id="close" type="button" aria-label="Close chat" autofocus>${closeIcon}</button></header>
       <div id="scroll">
-        <div id="intro"><h3>What are you trying to decide?</h3>
-          <p>Ask about your trip. Jeevan AI answers here and Dot can follow up. Check prices and availability before booking.</p>
+        <div id="intro"><h3>What trip do you have in mind?</h3>
+          <p>A place, a month or just something you’d love to do is enough to start. Check prices and availability before booking.</p>
         </div>
         <div id="quick"><p>Try a question</p></div>
         <div id="log" role="log" aria-label="Your conversation" aria-live="polite"></div>
@@ -184,7 +185,7 @@
       <footer>
         <p id="feedback" role="status" hidden></p>
         <div id="tools" hidden><span id="ref"></span><button id="addMail">Add email</button><button id="forget">New chat</button></div>
-        <p id="details">Replies appear here in this browser. You can add an email after sending.</p>
+        <p id="details">${firstChatNote}</p>
         <form id="write"><textarea id="question" rows="1" maxlength="1500" required placeholder="Ask about your trip…" aria-label="Your trip question"></textarea>
           <button id="send" aria-label="Send message">${icon('M12 20V4m-7 7 7-7 7 7',22)}</button></form>
         <p class="small">Leave out health, passport and payment details. <a href="${privacy}">Privacy</a> · <a href="mailto:hello@tryjeevan.com">Email us</a></p>
@@ -254,23 +255,21 @@
     get('quick').hidden=!!ref;
     get('tools').hidden=!ref;
     get('ref').textContent=ref;
-    get('details').textContent=ref?'Chat stays on this browser for 7 days after you send.':'Replies appear here in this browser. You can add an email after sending.';
+    get('details').textContent=ref?'This chat stays in this browser for 7 days after your last message.':firstChatNote;
     get('addMail').textContent=events.some(e=>e.kind==='contact'||(e.kind==='brief'&&e.body.includes('your email')))?'Update email':'Add email';
     log.replaceChildren();
     for (const e of events){
       if (e.kind==='chat') {
         bubble(log,'user','',e.body);
       } else if(e.kind==='reply') {
-        bubble(log,'',e.instant?'Jeevan AI':'Dot · Jeevan',e.body);
+        bubble(log,'','Jeevan',e.body);
       } else bubble(log,'note','',e.body);
     }
     if (ref && last?.kind!=='reply') {
       const urgent = /\b(urgent|emergency|danger|stranded|missed my flight|injured)\b/i.test(last?.body);
       if(urgent) bubble(log,'note','','For urgent help, contact local emergency services or your travel provider directly. Don’t wait for chat.');
-      if(thinking) bubble(log,'note','','Thinking…');
-      else if(!urgent && last?.kind!=='contact') bubble(log,'note','','Saved for Dot. You can come back to this chat later on this browser.');
-    } else if(last?.instant && last.followup && !/\bDot\b|flagged for review/i.test(last.body)){
-      bubble(log,'note','','Saved for Dot to review.');
+      else if(thinking) bubble(log,'note','','One moment…');
+      else if(last?.kind==='chat') bubble(log,'note','','We’ve got your message. You can pick up the conversation here.');
     }
     if (ref) bottom();
     if (!box.open && last?.kind==='reply') {
@@ -354,7 +353,7 @@
   async function send(contact) {
     const text=question.value.trim();
     if (busy || (!contact&&!text)) return;
-    lock(true);get('feedback').dataset.load='';notice('Saving…');
+    lock(true);get('feedback').dataset.load='';notice(contact?'Saving…':'Sending…');
     try {
       const receipt=await save(contact?{kind:'contact',key:emailKey,email:get('email').value.trim()}:{kind:'chat',key:editKey,text});
       ref=receipt.ref;
@@ -363,7 +362,7 @@
       } else {
         question.value='';question.style.height='';editKey=id();
       }
-      notice('Saved · '+ref);
+      notice(contact?'Email saved.':'Message sent.');
       get('feedback').dataset.load='yes';
       await refresh(true);
     } catch (e) {
