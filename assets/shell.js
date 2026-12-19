@@ -64,10 +64,21 @@
     });
   }
 })();
+// No visitor IDs. Opt-out and QA sessions never contribute to the reporting counters.
+function jvInternal(){
+  const q=new URLSearchParams(location.search);
+  const qa=q.get('check')==='1'||/(?:^|-)(?:qa|test|demo|preview|internal|qacheckx)(?:-|$)/i.test(q.get('via')||q.get('utm_content')||'')&&q.get('via')!=='internal';
+  try{
+    if(qa)sessionStorage.setItem('jv-qa','1');
+    if(sessionStorage.getItem('jv-qa')==='1'||/(?:^|;\s*)__Host-jv_ignore=1(?:;|$)/.test(document.cookie))return true;
+  }catch{}
+  return qa||navigator.webdriver===true||/headless|lighthouse|pagespeed|crawler|spider|bot\b/i.test(navigator.userAgent);
+}
 // Public campaign labels only. Keep query strings, identities and full referrers out of analytics.
 (() => {
   const u=new URL(location.href), q=u.searchParams;
-  if(u.hostname!=='tryjeevan.com'||q.get('check')==='1'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||(navigator.webdriver&&q.get('via')!=='em-261219-qacheckx'))return;
+  if(jvInternal()){window.jvSourcePage='/via/team/';return}
+  if(u.hostname!=='tryjeevan.com'||q.get('check')==='1'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
   const valid=/^(?:(?:ig|tt)-(?:bio|snow|baths|herd|photos|baby|dog|boats|canoe|sunset)|(?:ig|tt|em|fb|yt|pr|li|ad)-[0-9]{6}-[a-z][a-z0-9-]{0,23}|direct|other|instagram|tiktok|facebook|youtube|linkedin|google|bing|duckduckgo|reddit|pinterest|chatgpt|email|internal)$/;
   let ref;
   try {ref=new URL(document.referrer)} catch {}
@@ -88,12 +99,35 @@
   };
   document.querySelectorAll('a[href]').forEach(tag);
   document.addEventListener('click',e=>tag(e.target.closest?.('a[href]')),true);
-  function count(){
-    if(document.visibilityState!=='visible')return;
-    document.removeEventListener('visibilitychange',count);
-    fetch('/api/moments/traffic',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},referrerPolicy:'strict-origin',keepalive:true,mode:'same-origin',redirect:'error',body:JSON.stringify([source,page,inside?0:1])}).catch(()=>{});
+  let viewed=false,active=false,interacted=false,visibleFrom=null,elapsed=0,timer;
+  const send=kind=>{
+    if(jvInternal()||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+    fetch('/api/moments/'+kind,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},referrerPolicy:'strict-origin',keepalive:true,mode:'same-origin',redirect:'error',body:JSON.stringify([source,page,inside?0:1])}).catch(()=>{});
+  };
+  function qualify(){
+    if(active||visibleFrom===null||!interacted)return;
+    const left=4000-elapsed-(performance.now()-visibleFrom);
+    clearTimeout(timer);
+    if(left>0){timer=setTimeout(qualify,left+1);return}
+    active=true;send('engaged');
   }
-  document.addEventListener('visibilitychange',count);count();
+  function visibility(){
+    if(document.visibilityState!=='visible'||document.prerendering){
+      if(visibleFrom!==null)elapsed+=performance.now()-visibleFrom;
+      visibleFrom=null;clearTimeout(timer);return;
+    }
+    if(visibleFrom===null)visibleFrom=performance.now();
+    if(!viewed){viewed=true;send('traffic')}
+    qualify();
+  }
+  for(const type of ['pointerdown','touchstart','keydown','wheel','click'])document.addEventListener(type,e=>{
+    if(!e.isTrusted||active||visibleFrom===null)return;
+    interacted=true;
+    if(type==='click'&&e.target.closest?.('a[href],button')&&elapsed+performance.now()-visibleFrom>=700){active=true;send('engaged');return}
+    qualify();
+  },{passive:true,capture:true});
+  document.addEventListener('visibilitychange',visibility);
+  document.addEventListener('prerenderingchange',visibility);visibility();
 })();
 // A public link identifies a creative, never an individual visitor. No browser storage.
 (() => {
@@ -104,7 +138,7 @@
   const page=onHub?'hub':m?m[1]:'other';
   const params=new URLSearchParams(location.search);
   const isCheck=params.get('check')==='1';
-  const off=isCheck||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
+  const off=jvInternal()||isCheck||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
   const channel={instagram:'ig',tiktok:'tt'}[params.get('utm_source')];
   const code=params.get('via')||(channel?channel+'-'+params.get('utm_content'):'');
   const via=!off&&/^(ig|tt)-(bio|snow|baths|herd|photos|baby|dog|boats|canoe|sunset)$/.test(code)?code:'';
@@ -117,7 +151,7 @@
     if(off||once.has(action)||location.hostname!=='tryjeevan.com'||typeof fetch!=='function')return;
     once.add(action);
     try{
-      fetch('/api/moments/count',{method:'POST',body:JSON.stringify([uk?'uk':'us',via||'plain',page,action]),credentials:'omit',
+      fetch('/api/moments/count',{method:'POST',body:JSON.stringify([uk?'uk':'us',via||'plain',page,action]),credentials:'same-origin',
         headers:{'Content-Type':'application/json'},referrerPolicy:'strict-origin',cache:'no-store',keepalive:true,mode:'same-origin',redirect:'error'}).catch(()=>{});
     }catch{}
   };
@@ -181,7 +215,7 @@
     return serial(async()=>{
       if (!session) await api('start');
       let result;
-      try { result = await api('send',{market,page:window.jvSourcePage||window.JeevanRoute?.tag||page,...event}); }
+      try { result = await api('send',{market,page:jvInternal()?'/via/team/':window.jvSourcePage||window.JeevanRoute?.tag||page,...event}); }
       catch (e) { session=false; throw e; }
       if (!result.saved || !/^JV-[A-F0-9]{12}$/.test(result.ref)) throw Error('unconfirmed');
       session=true;remember(true);
