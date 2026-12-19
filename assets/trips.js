@@ -97,7 +97,7 @@
       }
       const count = matches.length;
       const title = !exact ? (best ? 'Closest matches' : 'Trips that fit your time')
-        : wish.length || days ? (count === 1 ? 'One matching itinerary' : count + ' matching itineraries') : 'All nine itineraries';
+        : wish.length || days ? (count === 1 ? 'One matching itinerary' : count + ' matching itineraries') : 'All '+cards.length+' itineraries';
       el('result-title').textContent = title;
       const criteria = [...wish.map(label),days ? 'Up to ' + days + ' days' : 'Any length'].join(' · ');
       const message = exact ? 'Allow extra time for flights.' : best ? 'These trips match ' + best + ' of your ' + wish.length + ' interests. We can adapt the rest.' : 'These trips only match the time you have. Try a longer stay or ask us to shorten another route.';
