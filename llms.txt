@@ -15,7 +15,7 @@
 
 ## Choosing a destination
 
-Try four questions about interests, season, time away and pace. Pick from 27 trip ideas and explore the most relevant guides.
+Try four questions about interests, season, time away and pace. Pick from 28 trip ideas and explore the most relevant guides.
 
 - [UK holiday picker](https://tryjeevan.com/pick-a-trip/)
 - [US vacation picker](https://tryjeevan.com/us/pick-a-trip/)
@@ -28,6 +28,7 @@ Try four questions about interests, season, time away and pace. Pick from 27 tri
 
 These routes are examples. They do not indicate availability, guaranteed activities or confirmed prices.
 
+- Botswana · [UK](https://tryjeevan.com/botswana/) · [US](https://tryjeevan.com/us/botswana/)
 - Japan · [UK](https://tryjeevan.com/japan/) · [US](https://tryjeevan.com/us/japan/)
 - Kenya · [UK](https://tryjeevan.com/kenya/) · [US](https://tryjeevan.com/us/kenya/)
 - Peru · [UK](https://tryjeevan.com/peru/) · [US](https://tryjeevan.com/us/peru/)
