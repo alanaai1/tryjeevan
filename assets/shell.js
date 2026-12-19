@@ -64,6 +64,37 @@
     });
   }
 })();
+// Public campaign labels only. Keep query strings, identities and full referrers out of analytics.
+(() => {
+  const u=new URL(location.href), q=u.searchParams;
+  if(u.hostname!=='tryjeevan.com'||q.get('check')==='1'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return;
+  const valid=/^(?:(?:ig|tt)-(?:bio|snow|baths|herd|photos|baby|dog|boats|canoe|sunset)|(?:ig|tt|em|fb|yt|pr|li|ad)-[0-9]{6}-[a-z][a-z0-9-]{0,23}|direct|other|instagram|tiktok|facebook|youtube|linkedin|google|bing|duckduckgo|reddit|pinterest|chatgpt|email|internal)$/;
+  let ref;
+  try {ref=new URL(document.referrer)} catch {}
+  const inside=ref?.origin===u.origin;
+  const hosts={'instagram.com':'instagram','tiktok.com':'tiktok','facebook.com':'facebook','fb.com':'facebook','youtube.com':'youtube','linkedin.com':'linkedin','google.com':'google','google.co.uk':'google','bing.com':'bing','duckduckgo.com':'duckduckgo','reddit.com':'reddit','pinterest.com':'pinterest','chatgpt.com':'chatgpt','mail.google.com':'email','outlook.live.com':'email'};
+  const domain=Object.keys(hosts).sort((a,b)=>b.length-a.length).find(h=>ref?.hostname===h||ref?.hostname.endsWith('.'+h));
+  const channel=q.get('utm_source')?.toLowerCase();
+  const short={instagram:'ig',tiktok:'tt',facebook:'fb',email:'em',youtube:'yt',linkedin:'li'}[channel];
+  const candidate=q.get('via')||(short?short+'-'+q.get('utm_content'):'');
+  const source=valid.test(candidate)?candidate:short?channel:inside?'internal':!ref?'direct':hosts[domain]||'other';
+  const page=/^\/[a-z0-9/-]{0,98}\/$/.test(u.pathname)||u.pathname==='/'?u.pathname:'/other/';
+  window.jvSourcePage=page+'via/'+source+'/';
+  const tag=a=>{
+    if(!a||!a.getAttribute('href')||a.getAttribute('href').startsWith('#'))return;
+    let dest;try{dest=new URL(a.href)}catch{return}
+    if(dest.origin!==u.origin||!dest.pathname.endsWith('/')||/^\/(api|assets|privacy|terms)\//.test(dest.pathname)||dest.searchParams.has('via')||dest.searchParams.has('utm_source'))return;
+    dest.searchParams.set('via',source);a.href=dest.href;
+  };
+  document.querySelectorAll('a[href]').forEach(tag);
+  document.addEventListener('click',e=>tag(e.target.closest?.('a[href]')),true);
+  function count(){
+    if(document.visibilityState!=='visible')return;
+    document.removeEventListener('visibilitychange',count);
+    fetch('/api/moments/traffic',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',keepalive:true,mode:'same-origin',redirect:'error',body:JSON.stringify([source,page,inside?0:1])}).catch(()=>{});
+  }
+  document.addEventListener('visibilitychange',count);count();
+})();
 // A public link identifies a creative, never an individual visitor. No browser storage.
 (() => {
   'use strict';
@@ -150,7 +181,7 @@
     return serial(async()=>{
       if (!session) await api('start');
       let result;
-      try { result = await api('send',{market,page:window.JeevanRoute?.tag||page,...event}); }
+      try { result = await api('send',{market,page:window.jvSourcePage||window.JeevanRoute?.tag||page,...event}); }
       catch (e) { session=false; throw e; }
       if (!result.saved || !/^JV-[A-F0-9]{12}$/.test(result.ref)) throw Error('unconfirmed');
       session=true;remember(true);
