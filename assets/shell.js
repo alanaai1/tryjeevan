@@ -169,14 +169,13 @@
   root.innerHTML=`<link rel="stylesheet" href="/assets/desk.css?v=1">
     <button id="ask" type="button" aria-label="Ask Jeevan" aria-haspopup="dialog">${speech}<span>Ask Jeevan</span></button>
     <dialog aria-labelledby="headline">
-      <header><div><h2 id="headline">Ask Jeevan</h2><p>Dot · AI travel assistant · Checks hourly</p></div>
+      <header><div><h2 id="headline">Ask Jeevan</h2><p>Dot · AI travel assistant</p></div>
         <button id="close" type="button" aria-label="Close chat" autofocus>${closeIcon}</button></header>
       <div id="scroll">
         <div id="intro"><h3>What are you trying to decide?</h3>
-          <p>Tell me what you’d love to do, or where you’re stuck. You can start with just a question.</p>
+          <p>Ask about your trip. Jeevan AI answers here and Dot can follow up. Check prices and availability before booking.</p>
         </div>
-        <div id="quick" hidden><p>Quick answers</p></div>
-        <div id="quickAnswer" aria-live="polite"></div>
+        <div id="quick"><p>Try a question</p></div>
         <div id="log" role="log" aria-label="Your conversation" aria-live="polite"></div>
         <form id="emailForm" hidden><label for="email">Get replies by email</label>
           <div><input id="email" type="email" required maxlength="125" placeholder="Your email address" autocomplete="email">
@@ -199,7 +198,8 @@
   css.onload=()=>host.style.visibility='';
   css.onerror=()=>host.remove();
   document.body.appendChild(host);
-  let ref='',events=[],rendered='',readId=0,editKey=id(),emailKey=id(),busy=false;
+  let ref='',rendered='',readId=0,editKey=id(),emailKey=id(),busy=false;
+  let timer,waitingFor='',waitUntil=0;
   function compact(){
     const bar=document.getElementById('mbar');
     const lift=bar && bar.offsetHeight ? bar.offsetHeight : 0;
@@ -214,102 +214,107 @@
     get('feedback').hidden=!message;
   }
   function bottom(){scroll.scrollTop=scroll.scrollHeight;}
-  function bubble(container,style,label,value,link) {
+  function bubble(container,style,label,value) {
     const b=document.createElement('div');b.className='bubble '+style;
     if (label) {
       const tag=document.createElement('p');tag.className='tag';tag.textContent=label;b.append(tag);
     }
     b.append(document.createTextNode(value));
-    if (link?.href && /^\/(?!\/)/.test(link.href)) {
-      const a=document.createElement('a');a.href=link.href;a.textContent=link.label;b.append(a);
-    }
     container.append(b);
     return b;
   }
-  function tip(question,previous=[],path=page,region=market){
-    try{return window.jeevanTip?.({question,previous,path,market:region});}catch{return null;}
+  // Let visitors customise a suggestion before anything is sent.
+  const destination=page.match(/^\/(?:us\/)?(canada|costa-rica|finland|italy|japan|kenya|peru|thailand|vietnam)\/$/);
+  const place=destination?.[1].replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  for (const q of [place?'How would you spend a week in '+place+'?':'Help me choose a destination','How do I compare two quotes?','How much does planning cost?']) {
+    const b=document.createElement('button');b.type='button';b.textContent=q;
+    b.insertAdjacentHTML('beforeend',icon('M5 12h14m-6-6 6 6-6 6',17));
+    b.addEventListener('click',()=>{
+      if (busy) return;
+      if (!question.value.trim() || question.value===question.dataset.suggestion) {
+        question.value=q;question.dataset.suggestion=q;question.oninput();
+      }
+      question.focus({preventScroll:true});
+      question.setSelectionRange(question.value.length,question.value.length);
+    });
+    get('quick').append(b);
   }
-  function showPreview(q) {
-    const reply=tip(q);
-    if (!reply) return;
-    const answer=get('quickAnswer');answer.replaceChildren();
-    bubble(answer,'','Quick answer',reply.text,reply);
-    for(const b of get('quick').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.textContent===q));
-    bottom();
-  }
-  const tips=document.createElement('script');
-  tips.src='/assets/desk-tips.js?v=2';
-  tips.onload=()=>{
-    const specific=/^\/(us\/)?(canada|costa-rica|finland|italy|japan|kenya|peru|thailand|vietnam)\/$/.test(page);
-    for (const q of [specific?'What would you change about this trip?':'Help me choose a destination','How do I compare two quotes?','How much does planning cost?']) {
-      if (!tip(q)) continue;
-      const b=document.createElement('button');b.type='button';b.textContent=q;
-      b.insertAdjacentHTML('beforeend',icon('M5 12h14m-6-6 6 6-6 6',17));b.addEventListener('click',()=>showPreview(q));
-      get('quick').append(b);
-    }
-    get('quick').hidden=!!ref || !get('quick').querySelector('button');
-    if (events.length) {rendered='';paint({events,ref});}
-  };
   function paint(result) {
     ref=result.ref||'';remember(!!ref);
-    events=result.events;
-    const key=ref+'|'+events.length;
+    const events=result.events,last=events.at(-1);
+    const turn=ref+'|'+events.length+'|'+last?.created;
+    if(last?.thinking && ref && last.kind!=='reply'){
+      if(waitingFor!==turn){waitingFor=turn;waitUntil=Date.now()+25000;}
+    } else {waitingFor='';waitUntil=0;}
+    const thinking=!!waitingFor && Date.now()<waitUntil;
+    const key=turn+'|'+thinking+'|'+!!last?.followup;
     if (rendered===key) return;
     rendered=key;
     get('intro').hidden=!!ref;
-    get('quick').hidden=!!ref||!get('quick').querySelector('button');
-    get('quickAnswer').hidden=!!ref;
+    get('quick').hidden=!!ref;
     get('tools').hidden=!ref;
     get('ref').textContent=ref;
     get('details').textContent=ref?'Chat stays on this browser for 7 days after you send.':'Replies appear here in this browser. You can add an email after sending.';
     get('addMail').textContent=events.some(e=>e.kind==='contact'||(e.kind==='brief'&&e.body.includes('your email')))?'Update email':'Add email';
-    const previous=[];
     log.replaceChildren();
     for (const e of events){
       if (e.kind==='chat') {
         bubble(log,'user','',e.body);
-        const hint=tip(e.body,previous,e.page||'/',e.market||market);
-        if (hint) bubble(log,'','Quick answer',hint.text,hint);
-        previous.push(e.body);
       } else if(e.kind==='reply') {
-        bubble(log,'','Dot · Jeevan',e.body);
+        bubble(log,'',e.instant?'Jeevan AI':'Dot · Jeevan',e.body);
       } else bubble(log,'note','',e.body);
     }
-    if (ref && events.at(-1)?.kind!=='reply') {
-      const urgent = previous.length && /\b(urgent|emergency|danger|stranded|missed my flight|injured)\b/i.test(previous.at(-1));
-      bubble(log,'note','',urgent ? 'Saved. This chat is checked hourly. For urgent help, contact local emergency services or your travel provider directly.' : 'Saved for Dot’s next check. You can leave this page and come back later.');
+    if (ref && last?.kind!=='reply') {
+      const urgent = /\b(urgent|emergency|danger|stranded|missed my flight|injured)\b/i.test(last?.body);
+      if(urgent) bubble(log,'note','','For urgent help, contact local emergency services or your travel provider directly. Don’t wait for chat.');
+      if(thinking) bubble(log,'note','','Thinking…');
+      else if(!urgent && last?.kind!=='contact') bubble(log,'note','','Saved for Dot. You can come back to this chat later on this browser.');
+    } else if(last?.instant && last.followup){
+      bubble(log,'note','','Flagged for Dot to review. You can come back to this chat later.');
     }
     if (ref) bottom();
-    if (!box.open && events.at(-1)?.kind==='reply') {
+    if (!box.open && last?.kind==='reply') {
       ask.classList.add('unread');ask.setAttribute('aria-label','Read the reply from Jeevan');
     }
   }
-  async function refresh() {
+  // Only a pending turn gets rapid reads. Use one timer, stop while hidden,
+  // and fall back to occasional checks for later replies from the desk.
+  function nextRead(retry=false) {
+    clearTimeout(timer);
+    if (document.hidden || !ref) return;
+    const left=waitUntil-Date.now();
+    timer=setTimeout(refresh,retry||left>20000?850:left>0?1600:30000);
+  }
+  async function refresh(afterSave=false) {
+    clearTimeout(timer);
     const here=++readId;
+    let retry=false;
     try {
       const result=await api('read');
       if (here===readId && Array.isArray(result.events)) {
         paint(result);
         if(get('feedback').dataset.load==='yes'){notice();get('feedback').dataset.load='';}
+        return true;
       }
     } catch {
+      // A failed read after a confirmed save must never cause a repeat send.
+      retry=afterSave;
       if(here===readId && box.open && !busy && get('feedback').hidden){
         notice('Can’t load replies right now. Reopen chat to try again or email us.');get('feedback').dataset.load='yes';
       }
-    }
+    } finally { if(here===readId) nextRead(retry); }
   }
   function open() {
     if (!box.open) box.showModal();
     window.JeevanRoute?.count('open');
     ask.classList.remove('unread');ask.setAttribute('aria-label','Ask Jeevan');
-    if (!tips.isConnected) document.head.append(tips);
     if (ref) bottom();
     refresh();
   }
   window.JeevanDesk={open,async submit(data){
     const result=await save({kind:'brief',key:id(),data});
     ref=result.ref;
-    refresh();
+    refresh(true);
     return result;
   }};
   ask.onclick=open;
@@ -344,7 +349,7 @@
   };
   function lock(v) {
     busy=v;
-    for(const el of root.querySelectorAll('form button,#forget,#addMail,textarea,input'))el.disabled=v;
+    for(const el of root.querySelectorAll('form button,#quick button,#forget,#addMail,textarea,input'))el.disabled=v;
   }
   async function send(contact) {
     const text=question.value.trim();
@@ -359,8 +364,8 @@
         question.value='';question.style.height='';editKey=id();
       }
       notice('Saved · '+ref);
-      await refresh();
-      if (ref && rendered.startsWith(ref+'|')) notice();
+      get('feedback').dataset.load='yes';
+      await refresh(true);
     } catch (e) {
       notice(e.message==='cookies'?'Allow the chat cookie to save here, or email us instead.':
         e.message==='slow_down'?'Please wait a minute and send again.':
@@ -378,13 +383,15 @@
     lock(true);
     try {
       await serial(()=>api('reset'));
-      ++readId;session=false;notice();get('quickAnswer').replaceChildren();
+      clearTimeout(timer);++readId;session=false;notice();
       get('emailForm').hidden=true;get('email').value='';question.value='';editKey=id();emailKey=id();
       paint({events:[]});scroll.scrollTop=0;
     } catch {notice('Couldn’t start a new chat. Please try again.');}finally{lock(false);}
   };
-  setInterval(()=>{if((box.open||ref)&&!document.hidden&&!busy)refresh();},30000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(box.open||ref))refresh();});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) clearTimeout(timer);
+    else if(!busy && (box.open||ref)) refresh();
+  });
   window.addEventListener('hashchange',()=>{compact();if(location.hash==='#chat')open();});
   if(location.hash==='#chat')open();else if (active()) refresh();
 })();
