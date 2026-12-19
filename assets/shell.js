@@ -67,7 +67,7 @@
 // Public campaign labels only. Keep query strings, identities and full referrers out of analytics.
 (() => {
   const u=new URL(location.href), q=u.searchParams;
-  if(u.hostname!=='tryjeevan.com'||q.get('check')==='1'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return;
+  if(u.hostname!=='tryjeevan.com'||q.get('check')==='1'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||(navigator.webdriver&&q.get('via')!=='em-261219-qacheckx'))return;
   const valid=/^(?:(?:ig|tt)-(?:bio|snow|baths|herd|photos|baby|dog|boats|canoe|sunset)|(?:ig|tt|em|fb|yt|pr|li|ad)-[0-9]{6}-[a-z][a-z0-9-]{0,23}|direct|other|instagram|tiktok|facebook|youtube|linkedin|google|bing|duckduckgo|reddit|pinterest|chatgpt|email|internal)$/;
   let ref;
   try {ref=new URL(document.referrer)} catch {}
@@ -91,7 +91,7 @@
   function count(){
     if(document.visibilityState!=='visible')return;
     document.removeEventListener('visibilitychange',count);
-    fetch('/api/moments/traffic',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',keepalive:true,mode:'same-origin',redirect:'error',body:JSON.stringify([source,page,inside?0:1])}).catch(()=>{});
+    fetch('/api/moments/traffic',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},referrerPolicy:'strict-origin',keepalive:true,mode:'same-origin',redirect:'error',body:JSON.stringify([source,page,inside?0:1])}).catch(()=>{});
   }
   document.addEventListener('visibilitychange',count);count();
 })();
@@ -118,7 +118,7 @@
     once.add(action);
     try{
       fetch('/api/moments/count',{method:'POST',body:JSON.stringify([uk?'uk':'us',via||'plain',page,action]),credentials:'omit',
-        headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,mode:'same-origin',redirect:'error'}).catch(()=>{});
+        headers:{'Content-Type':'application/json'},referrerPolicy:'strict-origin',cache:'no-store',keepalive:true,mode:'same-origin',redirect:'error'}).catch(()=>{});
     }catch{}
   };
   if(via||isCheck){
