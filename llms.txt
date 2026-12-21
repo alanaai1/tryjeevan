@@ -1,6 +1,6 @@
 # Jeevan
 
-> Jeevan offers personal travel planning for people in the UK and the US. Travellers can try a sample itinerary, compare two quotes or request one free trip idea by email or text. Full planning and booking are membership services.
+> Jeevan helps people in the US and UK plan trips. Standard discovery, saving, planning and booking are free. You pay for the trip or experience itself.
 
 ## Plan a trip
 
@@ -15,7 +15,7 @@
 
 ## Choosing a destination
 
-Try four questions about interests, season, time away and pace. Pick from 29 trip ideas and explore the most relevant guides.
+Try four questions about interests, season, time away and pace. Pick from 30 trip ideas and explore the most relevant guides.
 
 - [UK holiday picker](https://tryjeevan.com/pick-a-trip/)
 - [US vacation picker](https://tryjeevan.com/us/pick-a-trip/)
@@ -29,6 +29,7 @@ Try four questions about interests, season, time away and pace. Pick from 29 tri
 These routes are examples. They do not indicate availability, guaranteed activities or confirmed prices.
 
 - Botswana · [UK](https://tryjeevan.com/botswana/) · [US](https://tryjeevan.com/us/botswana/)
+- Turkey · [UK](https://tryjeevan.com/turkey/) · [US](https://tryjeevan.com/us/turkey/)
 - Namibia · [UK](https://tryjeevan.com/namibia/) · [US](https://tryjeevan.com/us/namibia/)
 - Japan · [UK](https://tryjeevan.com/japan/) · [US](https://tryjeevan.com/us/japan/)
 - Kenya · [UK](https://tryjeevan.com/kenya/) · [US](https://tryjeevan.com/us/kenya/)
@@ -42,10 +43,8 @@ These routes are examples. They do not indicate availability, guaranteed activit
 
 ## Costs and terms
 
-A taste is one free idea. Member costs £95 per month in the UK or $149 in the US. All in costs £950 or $1,490 per month respectively and is agreed in writing. Trips have separate prices and terms. Nothing is booked until the customer agrees.
+Optional premium concierge for complex trips requires an agreed scope and price. Existing contracts, subscriptions and credits remain in place.
 
-- [UK membership](https://tryjeevan.com/membership/)
-- [US membership](https://tryjeevan.com/us/membership/)
 - [Terms and membership credits](https://tryjeevan.com/terms/)
 - [Privacy](https://tryjeevan.com/privacy/)
 - Contact hello@tryjeevan.com
