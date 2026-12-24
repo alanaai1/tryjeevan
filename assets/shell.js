@@ -333,7 +333,7 @@ function jvInternal(){
     if (ref && last?.kind!=='reply') {
       const urgent = /\b(urgent|emergency|danger|stranded|missed my flight|injured)\b/i.test(last?.body);
       if(urgent) bubble(log,'note','','For urgent help, contact local emergency services or your travel provider directly. Don’t wait for chat.');
-      else if(thinking) bubble(log,'note','','One moment…');
+      else if(thinking) bubble(log,'note','',/^Help me plan around /i.test(last?.body||'')?'Matching your pick to the listing…':'Working on your question…');
       else if(last?.kind==='chat') bubble(log,'note','','We’ve got your message. You can pick up the conversation here.');
     }
     if (ref) bottom();
@@ -343,20 +343,21 @@ function jvInternal(){
   }
   // Only a pending turn gets rapid reads. Use one timer, stop while hidden,
   // and fall back to occasional checks for later replies from the desk.
-  function nextRead(retry=false) {
+  function nextRead(retry=false,fast=false) {
     clearTimeout(timer);
     if (document.hidden || !ref) return;
     const left=waitUntil-Date.now();
-    timer=setTimeout(refresh,retry||left>20000?850:left>0?1600:30000);
+    timer=setTimeout(refresh,fast&&!retry&&left>0?150:retry||left>20000?850:left>0?1600:30000);
   }
   async function refresh(afterSave=false) {
     clearTimeout(timer);
     const here=++readId;
-    let retry=false;
+    let retry=false,fast=false;
     try {
       const result=await api('read');
       if (here===readId && Array.isArray(result.events)) {
         paint(result);
+        fast=afterSave===true&&box.open&&!!waitingFor&&result.events.at(-1)?.kind==='chat'&&result.events.filter(e=>e.kind==='chat').slice(-6).some(e=>/^(?:Help me plan around|Could you check availability and the total price for) [^\n]* on (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Za-z]{3} \d{1,2}\b/i.test(e.body));
         if(get('feedback').dataset.load==='yes'){notice();get('feedback').dataset.load='';}
         return true;
       }
@@ -366,7 +367,7 @@ function jvInternal(){
       if(here===readId && box.open && !busy && get('feedback').hidden){
         notice('Can’t load replies right now. Reopen chat to try again or email us.');get('feedback').dataset.load='yes';
       }
-    } finally { if(here===readId) nextRead(retry); }
+    } finally { if(here===readId) nextRead(retry,fast); }
   }
   function open() {
     if (!box.open) box.showModal();
